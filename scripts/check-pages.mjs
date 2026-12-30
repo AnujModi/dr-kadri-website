@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 
-const site = 'https://carrolltonperio.com';
+const site = 'https://www.carrolltonperio.com';
 const dist = resolve(import.meta.dirname, '../dist');
 const pages = readdirSync(dist, { recursive: true, withFileTypes: true })
   .filter(entry => entry.isFile() && entry.name.endsWith('.html'))
@@ -35,7 +35,7 @@ for (const file of pages) {
   }
   for (const json of all(/<script[^>]*ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(json);
   assert(!html.includes('aggregateRating'), `${route}: self-published rating markup`);
-  assert(!html.includes('www.carrolltonperio.com'), `${route}: mixed host`);
+  assert(!html.includes('//carrolltonperio.com'), `${route}: mixed host`);
 
   if (file === '404.html') {
     assert.match(robots, /noindex/);

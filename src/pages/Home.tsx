@@ -38,19 +38,19 @@ export default function Home() {
       <SEO {...seoData.home} schema={[practiceSchema]} preload={{ src: heroImage, sizes: heroSizes }} />
       <HeroCarousel />
 
-      <section className="max-w-7xl mx-auto px-6 sm:px-12 py-12 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8 lg:gap-16">
+      <section className="max-w-7xl mx-auto px-6 sm:px-12 pt-4 short-phone:pt-2 pb-12 md:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-4 md:gap-8 lg:gap-16">
           <Reveal><h1 className="text-gray-800">
-            <span className="block mb-5 text-lg sm:text-xl leading-snug text-gray-600">Periodontist &amp; Dental Implants in Carrollton, GA</span>
-            <span className="block text-5xl sm:text-6xl lg:text-7xl leading-[1.1]">Clinical <br /> <span className="italic">Excellence.</span></span>
+            <span className="block mb-2 md:mb-5 text-base sm:text-xl leading-snug text-gray-600">Periodontist &amp; Dental Implants in Carrollton, GA</span>
+            <span className="block text-5xl short-phone:text-4xl sm:text-6xl lg:text-7xl leading-[1.1]">Clinical <br className="short-phone:hidden" /> <span className="italic">Excellence.</span></span>
           </h1></Reveal>
-          <div className="space-y-8">
+          <div className="flex flex-col gap-6 md:gap-8">
             <Reveal><p className="text-lg text-gray-600 max-w-md font-light leading-relaxed">
               Providing specialized periodontal care with a focus on patient-centered results. A referral is not required.
             </p></Reveal>
-            <Reveal>
+            <div className="order-first md:order-none"><Reveal>
               <Link to="/contact#appointment" className={primaryButton}>Request Appointment</Link>
-            </Reveal>
+            </Reveal></div>
           </div>
         </div>
       </section>

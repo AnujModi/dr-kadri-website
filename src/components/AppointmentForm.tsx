@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { practice } from "../data/practice";
 import { appointmentMailto, formEndpoint, sendAppointment, type AppointmentRequest } from "../utils/appointment";
 
@@ -64,6 +65,10 @@ export default function AppointmentForm({ endpoint = formEndpoint }: { endpoint?
       <p className="text-sm text-gray-600">
         This form is for scheduling only. Please do not include health details. For pain or an emergency, call{" "}
         <a href={practice.phoneHref} className="whitespace-nowrap underline underline-offset-2">{practice.phone}</a>.
+      </p>
+      <p className="text-sm text-gray-600">
+        We will contact you during office hours to confirm a time. We use these details only to arrange your visit. See our{" "}
+        <Link to="/disclaimer" className="underline underline-offset-2">privacy policy</Link>.
       </p>
       <button
         type="submit"

@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Phones whose visible area is short, such as Safari with its toolbars showing */
+@custom-variant short-phone (@media (max-width: 639px) and (max-height: 720px));
+
 @theme {
   --font-display: var(--font-sans);
   --font-body: var(--font-sans);

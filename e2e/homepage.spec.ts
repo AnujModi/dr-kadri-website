@@ -63,7 +63,7 @@ test('Given client navigation, when a procedure opens, then its title and canoni
   await expect(page.getByRole('heading', { level: 1, name: 'Crown Lengthening' })).toBeVisible();
   await expect(page).toHaveTitle(/^Crown Lengthening/);
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://carrolltonperio.com/surgical-procedures/crown-lengthening');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.carrolltonperio.com/surgical-procedures/crown-lengthening');
 });
 
 test('Given the slideshow, when the next photo shows, then it fades in and slowly zooms', async ({ page, isMobile }) => {
@@ -166,3 +166,16 @@ test.describe('without JavaScript', () => {
     });
   }
 });
+
+for (const [width, height] of [[390, 844], [390, 664], [360, 640]]) {
+  test(`headline and booking button show without scrolling at ${width}x${height}`, async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'Phones only');
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    const bar = (await page.getByRole('group', { name: 'Quick contact' }).boundingBox())!;
+    for (const item of [page.locator('h1'), page.locator('main').getByRole('link', { name: 'Request Appointment', exact: true }).first()]) {
+      const box = (await item.boundingBox())!;
+      expect(box.y + box.height).toBeLessThanOrEqual(bar.y);
+    }
+  });
+}

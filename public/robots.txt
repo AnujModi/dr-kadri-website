@@ -5,4 +5,4 @@ Allow: /
 # Blank patient paperwork does not belong in search results.
 Disallow: /forms/
 
-Sitemap: https://carrolltonperio.com/sitemap.xml
+Sitemap: https://www.carrolltonperio.com/sitemap.xml

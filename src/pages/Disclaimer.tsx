@@ -43,14 +43,14 @@ export default function Disclaimer() {
             Privacy Policy
           </h2>
           <p className="text-gray-600 text-sm mb-6">
-            For https://carrolltonperio.com
+            For https://www.carrolltonperio.com
           </p>
           <div className="text-gray-700 font-light leading-loose text-lg space-y-4">
             <p>
               If you require any more information or have any questions about our privacy policy,
-              please feel free to contact us. At https://carrolltonperio.com, the privacy of our
+              please feel free to contact us. At https://www.carrolltonperio.com, the privacy of our
               visitors is of extreme importance to us. This privacy policy document outlines the types
-              of personal information that is received and collected by https://carrolltonperio.com
+              of personal information that is received and collected by https://www.carrolltonperio.com
               and how it is used.
             </p>
           </div>
@@ -101,7 +101,7 @@ export default function Disclaimer() {
           </h2>
           <div className="text-gray-700 font-light leading-loose text-lg">
             <p>
-              Like many other Web sites, https://carrolltonperio.com makes use of log files.
+              Like many other Web sites, https://www.carrolltonperio.com makes use of log files.
               The information inside the log files includes internet protocol (IP) addresses, type of
               browser, Internet Service Provider (ISP), date/time stamp, referring/exit pages, and
               number of clicks to analyze trends, administer the site, track user's movement around

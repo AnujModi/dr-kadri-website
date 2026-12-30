@@ -3,7 +3,7 @@ export const practice = {
   name: 'Carrollton Periodontics & Implant Dentistry',
   shortName: 'Carrollton Periodontics',
   // The one public host. Canonicals, sitemap, and structured data all use it.
-  siteUrl: 'https://carrolltonperio.com',
+  siteUrl: 'https://www.carrolltonperio.com',
   phone: '(770) 832-0089',
   phoneHref: 'tel:+17708320089',
   fax: '(770) 830-9531',

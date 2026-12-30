@@ -6,7 +6,7 @@ import { patientInfo } from '../src/data/patientInfo';
 import { practiceSchema } from '../src/data/schema';
 import { testimonials } from '../src/data/testimonials';
 import { appointmentMailto } from '../src/utils/appointment';
-import { renderWithUser } from './helpers/render';
+import { renderPage } from './helpers/render';
 
 it('publishes only confirmed fixed hours to search engines, and no rating', () => {
   expect(practiceSchema.openingHoursSpecification).toEqual([
@@ -38,7 +38,7 @@ it('writes an email request that keeps special characters intact', () => {
 async function submitForm(response: () => Promise<Response>) {
   const fetchMock = vi.fn(response);
   vi.stubGlobal('fetch', fetchMock);
-  const { user } = renderWithUser(<AppointmentForm endpoint="https://formspree.io/f/test" />);
+  const { user } = renderPage(<AppointmentForm endpoint="https://formspree.io/f/test" />);
   await user.type(screen.getByLabelText('Full name'), 'Test Person');
   await user.type(screen.getByLabelText('Phone'), '7705550100');
   await user.click(screen.getByRole('button', { name: 'Request appointment' }));
