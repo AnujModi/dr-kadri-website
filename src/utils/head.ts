@@ -1,5 +1,6 @@
 import { createContext } from 'react';
 import { practice } from '../data/practice';
+import { preloadFor } from './images';
 import { breadcrumbSchema, type Schema } from '../data/schema';
 
 export interface PageHead {
@@ -8,10 +9,14 @@ export interface PageHead {
   image?: string;
   noindex?: boolean;
   schema?: Schema[];
+  /** The image visible when the page opens. */
+  preload?: { src: string; sizes: string };
 }
 
 // The prerenderer provides a collector; in the browser this stays null.
 export const HeadCollector = createContext<((html: string) => void) | null>(null);
+
+let firstLoad = true;
 
 const escape = (value: string) => value
   .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -35,6 +40,10 @@ export function renderHead(pathname: string, page: PageHead): string {
     meta('property', 'og:image', image),
     meta('name', 'twitter:card', 'summary_large_image'),
   ];
+  if (page.preload) {
+    const { imageSrcSet, imageSizes } = preloadFor(page.preload.src, page.preload.sizes);
+    tags.push(`<link data-head rel="preload" as="image" type="image/avif" imagesrcset="${imageSrcSet}" imagesizes="${escape(imageSizes)}" fetchpriority="high">`);
+  }
   if (!page.noindex) {
     tags.push(`<link data-head rel="canonical" href="${escape(url)}">`, meta('property', 'og:url', url));
     const schemas = [...(page.schema ?? []), ...(path === '/' ? [] : [breadcrumbSchema(path, page.title)])];
@@ -46,6 +55,11 @@ export function renderHead(pathname: string, page: PageHead): string {
 }
 
 export function applyHead(html: string) {
+  // A prerendered page already has these tags; only navigation replaces them.
+  if (firstLoad) {
+    firstLoad = false;
+    if (document.head.querySelector('[data-head]')) return;
+  }
   document.head.querySelectorAll('[data-head]').forEach(element => element.remove());
   document.head.insertAdjacentHTML('beforeend', html);
 }
