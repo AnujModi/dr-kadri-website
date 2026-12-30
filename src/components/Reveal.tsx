@@ -1,26 +1,30 @@
-import { motion } from "framer-motion";
-import { type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 interface Props {
   children: ReactNode;
   width?: "fit-content" | "100%";
+  /** Extra seconds to wait, for items that rise one after another. */
+  delay?: number;
 }
 
-export default function Reveal({ children, width = "fit-content" }: Props) {
+/** Content rises into place the first time it is seen. The motion is CSS (see index.css), so it also works without JavaScript. */
+export default function Reveal({ children, width = "fit-content", delay = 0 }: Props) {
+  const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = box.current!;
+    const observer = new IntersectionObserver(([entry]) => {
+      // Hold anything below the screen, and play it when it is scrolled to.
+      element.toggleAttribute("data-waiting", !entry.isIntersecting);
+      if (entry.isIntersecting) observer.disconnect();
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div style={{ position: "relative", width, overflow: "hidden" }}>
-      <motion.div
-        variants={{
-          hidden: { opacity: 0, y: 75 },
-          visible: { opacity: 1, y: 0 },
-        }}
-        initial="hidden"
-        whileInView="visible"
-        transition={{ duration: 0.5, delay: 0.25 }}
-        viewport={{ once: true }} // Only animate the first time it's seen
-      >
-        {children}
-      </motion.div>
+    <div ref={box} className="reveal max-w-full" style={{ width }}>
+      <div style={delay ? { animationDelay: `${0.25 + delay}s` } : undefined}>{children}</div>
     </div>
   );
 }

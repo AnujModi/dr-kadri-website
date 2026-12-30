@@ -62,7 +62,7 @@ export default function ImplantPresentation({ onClose }: { onClose: () => void }
           </video>
         </div>
       </div>
-      <footer className="border-t border-gray-200 px-6 py-3 text-xs text-gray-500">© 2021 PBHS, Inc. All Rights Reserved.</footer>
+      <footer className="border-t border-gray-200 px-6 py-3 text-xs text-gray-600">© 2021 PBHS, Inc. All Rights Reserved.</footer>
     </dialog>, document.body,
   );
 }

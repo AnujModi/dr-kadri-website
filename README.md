@@ -28,11 +28,12 @@ For a repeatable install using the committed lockfile, use `npm ci` instead of `
 - Dental implant presentation with 37 locally hosted chapters, English and Spanish education, and consultation mode.
 - Video autoplay after opening the presentation or selecting a chapter; native playback controls remain available if a browser blocks autoplay.
 - Native dialog keyboard handling, Escape-to-close, scroll locking, and focus restoration.
-- Consistent typography, motion transitions, page metadata, sitemap, and service worker support.
+- Every page is prerendered to HTML with its own title, description, canonical, and structured data; the sitemap is generated from the same route list.
+- Appointment request form (Formspree with a Cloudflare Turnstile bot check, or the visitor's email app until both IDs in `.env.example` are set).
 
 ## Stack
 
-React 19 · TypeScript · Vite (Rolldown build) · Tailwind CSS 4 · React Router · Framer Motion
+React 19 · TypeScript · Vite (Rolldown build) · Tailwind CSS 4 · React Router
 
 ## Tests
 
@@ -40,15 +41,17 @@ React 19 · TypeScript · Vite (Rolldown build) · Tailwind CSS 4 · React Route
 npm test                    # Unit and component integration tests
 npm run test:media          # Check local media paths, casing, and old-site dependencies
 npm run lint                # ESLint
-npm run build               # TypeScript checks and production build
+npm run build               # TypeScript checks, production build, and prerendering
+npm run test:seo            # Metadata, canonicals, headings, links, and sitemap in dist
+npm run images              # Regenerate WebP/AVIF files after adding or replacing a photo
 npx playwright install chromium  # One-time browser installation
 npm run test:e2e             # Desktop and mobile Chromium tests against dist
 npm run check               # Run all checks, including build and browser tests
 ```
 
-Build before running `test:e2e` on its own. Playwright starts the preview server automatically on port 4173; keep that port free. Tests cover treatment navigation, presentation mode and chapter changes, actual autoplay, keyboard focus, closing/reopening the dialog, team content, direct page routes, missing images, and unknown-route recovery.
+Build before running `test:e2e` on its own. Playwright starts the preview server automatically on port 4173; set `E2E_PORT` to use another port. Tests cover treatment navigation, presentation mode and chapter changes, actual autoplay, keyboard focus, closing/reopening the dialog, team content, direct page routes, missing images, and unknown-route recovery.
 
-GitHub Actions runs the complete check on every push and pull request, and can also be started manually from the Actions tab. Navigation tests click every primary link at six widths (375–1920px), every footer link, and every team subpage link. They also verify automatic install prompts stay suppressed on all public pages. These are real browser clicks, so obstructed links fail. When adding a page, update the shared route contract in `e2e/routes.ts` and add its visible navigation link; direct-load and popup checks reuse that contract.
+GitHub Actions runs the complete check on every push and pull request, and can also be started manually from the Actions tab. Navigation tests click every primary link at six widths (375–1920px), every footer link, and every team subpage link. They also verify automatic install prompts stay suppressed on all public pages. These are real browser clicks, so obstructed links fail. When adding a page, add it to `src/data/publicRoutes.ts` and `scripts/prerender.mjs` and add its visible navigation link; direct-load and popup checks reuse that contract.
 
 Browser coverage currently uses desktop and mobile Chromium; Safari and Firefox are not included.
 
@@ -74,7 +77,7 @@ scripts/            Media validation and optional import utility
 .github/workflows/  Continuous integration
 ```
 
-To edit practice content, start in `src/data/` and `src/pages/TeamStaff.tsx`. Media URLs are rooted at `/images/` or `/videos/` and map to `public/`.
+Phone, address, and office hours live only in `src/data/practice.ts`. To edit other practice content, start in `src/data/` and `src/pages/TeamStaff.tsx`. Media URLs are rooted at `/images/` or `/videos/` and map to `public/`.
 
 ## Production build
 
@@ -84,6 +87,8 @@ npm run preview
 ```
 
 The generated `dist/` folder is the deployment artifact for Cloudflare Pages. It is intentionally excluded from Git, along with dependencies, local environment files, upload ZIPs, editor settings, and test reports. Deploy at the domain root; for other hosts configure SPA route fallback to `index.html`. This project does not ship the previously rejected catch-all `_redirects` rule.
+
+The build also writes an HTML entry file for every known route (for example, `dist/our-team.html` and `dist/our-team/dr-hazeka.html`). Cloudflare Pages serves these files at their extensionless URLs, so direct visits and refreshes do not require `_redirects`. React renders the requested page from that URL. The shared route contract is `src/data/publicRoutes.ts`; update it when adding a public page. Legacy doctor links are generated from `doctorData`. Upload the entire freshly built `dist/` folder. Verify direct visits and refreshes on the deployed domain after upload; local checks cannot confirm Cloudflare deployment success.
 
 Analytics is optional. See `.env.example` if you want to configure it; never put private credentials in client-side `VITE_` variables.
 

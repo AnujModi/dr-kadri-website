@@ -1,8 +1,12 @@
 import Reveal from "../components/Reveal";
+import SEO from "../components/SEO";
+import { formService } from "../utils/appointment";
+import { seoData } from "../data/seoData";
 
 export default function Disclaimer() {
   return (
-    <section className="py-24 px-12 max-w-4xl mx-auto min-h-screen">
+    <section className="py-12 md:py-24 px-6 sm:px-12 max-w-4xl mx-auto min-h-screen">
+      <SEO {...seoData.disclaimer} />
       <Reveal>
         <h1 className="text-5xl font-display italic text-gray-800 mb-12">
           Disclaimer & Privacy Policy
@@ -25,7 +29,7 @@ export default function Disclaimer() {
             </p>
             <p>
               This web site is not intended to offer specific medical, dental or surgical advice to anyone.
-              Further, this web site and Donna Thomas-Moses, DMD, PC take no responsibility for web sites
+              Further, this web site, Donna Thomas-Moses, DMD, and Hazeka Kadri, DMD, PC take no responsibility for web sites
               hyper-linked to this site and such hyperlinking does not imply any relationships or
               endorsements of the linked sites.
             </p>
@@ -63,15 +67,21 @@ export default function Disclaimer() {
           <div className="text-gray-700 font-light leading-loose text-lg space-y-4">
             <p>
               By entering your full name, email address, and phone number, you are providing personal
-              information that will be used by Donna Thomas-Moses, DMD, PC for the sole purpose of
+              information that will be used by Donna Thomas-Moses, DMD, and Hazeka Kadri, DMD, PC for the sole purpose of
               returning your request to be contacted by us. We will only use this information to contact
-              you in order to assist you in scheduling an appointment to be seen by Dr. Thomas-Moses,
+              you in order to assist you in scheduling an appointment to be seen by our doctors,
               and/or to answer any questions you may have indicated in the comments section.
             </p>
             <p>
               Our intention is to only use your personal information to return your request for contact
               regarding a dental appointment, and/or a dental related question.
             </p>
+            {formService && (
+              <p>
+                Appointment requests sent through this site are delivered to our office by Formspree. Cloudflare Turnstile
+                checks that a request comes from a person. Please do not include health details in the form.
+              </p>
+            )}
           </div>
         </div>
       </Reveal>
@@ -117,12 +127,12 @@ export default function Disclaimer() {
           </h2>
           <div className="text-gray-700 font-light leading-loose text-lg space-y-4">
             <p>
-              We strive to make the Donna Thomas-Moses, DMD, PC website universally accessible and
+              We strive to make the Donna Thomas-Moses, DMD, and Hazeka Kadri, DMD, PC website universally accessible and
               we are continuously working to improve the accessibility of content on our website.
             </p>
             <p>
               If this website does not meet your needs, please contact us at{" "}
-              <a href="tel:770-832-0089" className="text-amber-700 hover:text-amber-800 font-medium">
+              <a href="tel:+17708320089" className="text-amber-700 hover:text-amber-800 font-medium">
                 (770) 832-0089
               </a>{" "}
               for assistance.
@@ -134,16 +144,16 @@ export default function Disclaimer() {
       {/* Contact Card */}
       <Reveal>
         <div className="bg-gray-50 border border-gray-200 rounded-lg p-8 mt-12">
-          <h3 className="text-xl font-display italic text-gray-800 mb-4">
+          <h2 className="text-xl font-display italic text-gray-800 mb-4">
             Questions About This Policy?
-          </h3>
+          </h2>
           <p className="text-gray-700 font-light mb-4">
             If you have any questions regarding this disclaimer or privacy policy, please contact us:
           </p>
           <div className="space-y-2 text-gray-700">
             <p>
               <span className="font-medium">Phone:</span>{" "}
-              <a href="tel:770-832-0089" className="text-amber-700 hover:text-amber-800">
+              <a href="tel:+17708320089" className="text-amber-700 hover:text-amber-800">
                 (770) 832-0089
               </a>
             </p>

@@ -1,14 +1,8 @@
-# Allow all crawlers
+# All search engines may crawl the site.
 User-agent: *
-
 Allow: /
 
-# Private resources
+# Blank patient paperwork does not belong in search results.
 Disallow: /forms/
 
-# Do not index downloadable documents
-Disallow: /*.doc$
-Disallow: /*.docx$
-
-# Sitemap
-Sitemap: https://carrolltonperio.com/sitemap.xml
+Sitemap: https://www.carrolltonperio.com/sitemap.xml
