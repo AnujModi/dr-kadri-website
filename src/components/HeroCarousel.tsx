@@ -81,7 +81,7 @@ export default function HeroCarousel() {
           </button>
         )}
         {slides.map((slide, position) => (
-          <button key={slide.src} type="button" onClick={() => { if (position !== index) setPrevious(index); setIndex(position); setPaused(true); }}
+          <button key={slide.src} type="button" onClick={() => { if (position !== index) setPrevious(index); setIndex(position); }}
             aria-label={`Show photo ${position + 1} of ${slides.length}`} aria-current={current === position}
             className="grid size-7 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-white">
             <span className={`h-2 rounded-full transition-all ${current === position ? "w-6 bg-white" : "w-2 bg-white/60"}`} />

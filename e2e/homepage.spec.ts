@@ -75,6 +75,28 @@ test('Given the slideshow, when the next photo shows, then it fades in and slowl
   await expect.poll(width, { timeout: 5000 }).toBeGreaterThan(start + 5);
 });
 
+test('Given a slideshow dot, when it is clicked, then that photo keeps zooming', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Phones show one photo');
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Show photo 3 of 4' }).click();
+  const photo = page.getByRole('img', { name: /wraparound porch/ });
+  const width = async () => (await photo.boundingBox())!.width;
+  const start = await width();
+  await expect.poll(width, { timeout: 5000 }).toBeGreaterThan(start + 5);
+});
+
+test('Given a page script is missing, when the page opens or is navigated to, then it is still readable', async ({ page }) => {
+  await page.route('**/assets/scripts/Contact-*.js', route => route.fulfill({ status: 404, body: '' }));
+  const heading = page.getByRole('heading', { level: 1, name: 'Get in touch.' });
+  await page.goto('/contact', { waitUntil: 'networkidle' });
+  await expect(heading).toBeVisible();
+
+  await page.goto('/');
+  await page.evaluate(() => sessionStorage.clear());
+  await page.locator('footer a[href="/contact"]').click();
+  await expect(heading).toBeVisible();
+});
+
 test('Given content below the screen, when it is scrolled to, then it rises into place', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Phones use a lighter effect');
   await page.goto('/');

@@ -83,8 +83,8 @@ export default function Home() {
           <div className="mt-10 grid md:grid-cols-2 gap-12 lg:gap-16">
             {doctors.map(({ id, name, doctor, text }, i) => (
               <Reveal key={id} width="100%" delay={i * 0.1}><article className="grid grid-cols-[7rem_1fr] sm:grid-cols-[11rem_1fr] gap-6 sm:gap-8 items-start">
-                <div className="aspect-[4/5] overflow-hidden bg-gray-100">
-                  <Img src={doctor.image} alt={`Portrait of ${name}`} sizes="(min-width: 640px) 176px, 112px" className="w-full h-full object-cover object-top" />
+                <div className="group aspect-[4/5] overflow-hidden bg-gray-100">
+                  <Img src={doctor.image} alt={`Portrait of ${name}`} sizes="(min-width: 640px) 176px, 112px" className="w-full h-full object-cover object-top transition-transform duration-600 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:scale-105" />
                 </div>
                 <div>
                   <h3 className="text-2xl text-gray-800">{name}</h3>

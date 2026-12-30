@@ -1,7 +1,8 @@
-import { useState, lazy, Suspense } from "react";
+import { useState, Suspense } from "react";
 import { Routes, Route, Link, Navigate } from "react-router-dom";
 import { useGoogleAnalytics } from "../hooks/useGoogleAnalytics";
 import { usePageExit } from "../hooks/usePageExit";
+import { lazyPage } from "../utils/lazyPage";
 
 // Eager load critical components (above-the-fold)
 import Home from "./Home";
@@ -16,19 +17,19 @@ import MobileActionBar from "../components/MobileActionBar";
 import TopBar from "../components/TopBar";
 
 // Lazy load non-critical route components
-const Contact = lazy(() => import("./Contact"));
-const About = lazy(() => import("./About"));
-const PatientInfo = lazy(() => import("./PatientInfo"));
-const OurTeam = lazy(() => import("./OurTeam"));
-const DoctorBio = lazy(() => import("./DoctorBio"));
-const TeamStaff = lazy(() => import("./TeamStaff"));
-const OfficeTour = lazy(() => import("./OfficeTour"));
-const PeriodontalDisease = lazy(() => import("./PeriodontalDisease"));
-const NonSurgicalProcedures = lazy(() => import("./NonSurgicalProcedures"));
-const SurgicalProcedures = lazy(() => import("./SurgicalProcedures"));
-const TMJ = lazy(() => import("./TMJ"));
-const ReferringDoctors = lazy(() => import("./ReferringDoctors"));
-const Disclaimer = lazy(() => import("./Disclaimer"));
+const Contact = lazyPage(() => import("./Contact"));
+const About = lazyPage(() => import("./About"));
+const PatientInfo = lazyPage(() => import("./PatientInfo"));
+const OurTeam = lazyPage(() => import("./OurTeam"));
+const DoctorBio = lazyPage(() => import("./DoctorBio"));
+const TeamStaff = lazyPage(() => import("./TeamStaff"));
+const OfficeTour = lazyPage(() => import("./OfficeTour"));
+const PeriodontalDisease = lazyPage(() => import("./PeriodontalDisease"));
+const NonSurgicalProcedures = lazyPage(() => import("./NonSurgicalProcedures"));
+const SurgicalProcedures = lazyPage(() => import("./SurgicalProcedures"));
+const TMJ = lazyPage(() => import("./TMJ"));
+const ReferringDoctors = lazyPage(() => import("./ReferringDoctors"));
+const Disclaimer = lazyPage(() => import("./Disclaimer"));
 
 export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
