@@ -1,5 +1,6 @@
 import Reveal from "../components/Reveal";
 import SEO from "../components/SEO";
+import { formService } from "../utils/appointment";
 import { seoData } from "../data/seoData";
 
 export default function Disclaimer() {
@@ -75,6 +76,12 @@ export default function Disclaimer() {
               Our intention is to only use your personal information to return your request for contact
               regarding a dental appointment, and/or a dental related question.
             </p>
+            {formService && (
+              <p>
+                Appointment requests sent through this site are delivered to our office by Formspree. Cloudflare Turnstile
+                checks that a request comes from a person. Please do not include health details in the form.
+              </p>
+            )}
           </div>
         </div>
       </Reveal>

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { officeHours, practice } from "../data/practice";
+import InstagramLink from "./InstagramLink";
 
 export default function Footer() {
   return (
@@ -23,6 +24,7 @@ export default function Footer() {
             {practice.address.city}, {practice.address.state} {practice.address.zip}<br />
             <a href={practice.phoneHref} className="hover:text-gray-900 underline underline-offset-4">{practice.phone}</a>
           </address>
+          <InstagramLink className="text-sm text-gray-600 hover:text-gray-900" />
         </div>
 
         {/* Services Column */}

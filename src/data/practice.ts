@@ -8,6 +8,8 @@ export const practice = {
   phoneHref: 'tel:+17708320089',
   fax: '(770) 830-9531',
   email: 'info@carrolltonperio.com',
+  instagramUrl: 'https://www.instagram.com/carrolltonperio/',
+  instagramHandle: '@carrolltonperio',
   address: { street: '530 Newnan Street', city: 'Carrollton', state: 'GA', zip: '30117' },
 };
 
@@ -27,10 +29,18 @@ export interface OfficeHours {
 // ("By appointment only", "8am-2pm" in structured data, and "Monday - Friday").
 export const officeHours: OfficeHours[] = [
   {
-    days: 'Monday – Thursday',
+    days: 'Monday & Wednesday',
     label: '8:00 am – 5:00 pm',
-    schema: { dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '08:00', closes: '17:00' },
+    schema: { dayOfWeek: ['Monday', 'Wednesday'], opens: '08:00', closes: '17:00' },
+  },
+  {
+    days: 'Tuesday & Thursday',
+    label: '8:00 am – 3:00 pm',
+    schema: { dayOfWeek: ['Tuesday', 'Thursday'], opens: '08:00', closes: '15:00' },
   },
   { days: 'Friday', label: 'By appointment only' },
   { days: 'Saturday – Sunday', label: 'Closed' },
 ];
+
+/** Short form of the fixed opening times, for the bar at the top of the page. */
+export const hoursSummary = 'Mon & Wed 8 am – 5 pm · Tue & Thu 8 am – 3 pm';

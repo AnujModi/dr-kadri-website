@@ -9,9 +9,15 @@ export interface AppointmentRequest {
   time: string;
 }
 
-// Create a free form at formspree.io and set VITE_FORMSPREE_ID to its ID.
-const formId: string = import.meta.env.VITE_FORMSPREE_ID ?? '';
-export const formEndpoint = /^[a-z0-9]+$/i.test(formId) ? `https://formspree.io/f/${formId}` : null;
+export interface FormService { endpoint: string; siteKey: string }
+
+// Requests are emailed only when both values are set, so the form can never be
+// published without its bot check. Otherwise it opens the visitor's email app.
+export function formServiceFrom(formId = '', siteKey = ''): FormService | null {
+  if (!/^[a-z0-9]+$/i.test(formId) || !/^[\w-]+$/.test(siteKey)) return null;
+  return { endpoint: `https://formspree.io/f/${formId}`, siteKey };
+}
+export const formService = formServiceFrom(import.meta.env.VITE_FORMSPREE_ID, import.meta.env.VITE_TURNSTILE_SITE_KEY);
 
 const labels: Record<keyof AppointmentRequest, string> = {
   name: 'Name', phone: 'Phone', email: 'Email', patient: 'Patient type', day: 'Preferred day', time: 'Preferred time',

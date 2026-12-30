@@ -21,7 +21,7 @@ We are here to listen to your questions and concerns and help provide solutions 
     id: "scheduling",
     title: "Scheduling",
     image: "/images/patient-info/Scheduling Front-desk.jpg",
-    content: `Our doctors are available Monday through Thursday from 8:00 A.M. to 5:00 P.M (some Fridays by appointment). We will schedule your new patient appointment as promptly as possible. Sufficient time will be scheduled exclusively for you and our attention will be focused on you and your specific needs. Please allow an hour and a half to two hours for your initial visit, which will involve any necessary dental radiographic imaging, dental photographs, a complete health history review, interview with our doctors to fully explain your dental concerns/questions, occlusal and TMJ examination and treatment planning discussions for your health and dental needs.
+    content: `Our doctors are available Monday and Wednesday from 8:00 A.M. to 5:00 P.M. and Tuesday and Thursday from 8:00 A.M. to 3:00 P.M. (some Fridays by appointment). We will schedule your new patient appointment as promptly as possible. Sufficient time will be scheduled exclusively for you and our attention will be focused on you and your specific needs. Please allow an hour and a half to two hours for your initial visit, which will involve any necessary dental radiographic imaging, dental photographs, a complete health history review, interview with our doctors to fully explain your dental concerns/questions, occlusal and TMJ examination and treatment planning discussions for your health and dental needs.
 
 Patients experiencing pain and emergency situations will be addressed as quickly as possible.
 

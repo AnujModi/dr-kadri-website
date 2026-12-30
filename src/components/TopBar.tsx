@@ -1,4 +1,4 @@
-import { directionsUrl, fullAddress, officeHours, practice } from "../data/practice";
+import { directionsUrl, fullAddress, hoursSummary, practice } from "../data/practice";
 
 export default function TopBar() {
   return (
@@ -7,7 +7,7 @@ export default function TopBar() {
         <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="hidden md:inline-block py-2 hover:underline underline-offset-4">
           {fullAddress}<span className="sr-only"> (opens directions in Google Maps)</span>
         </a>
-        <p className="hidden lg:block">{officeHours[0].days}, {officeHours[0].label}</p>
+        <p className="hidden lg:block">{hoursSummary}</p>
         <a href={practice.phoneHref} className="inline-flex min-h-11 md:min-h-0 items-center py-2 font-medium hover:underline underline-offset-4">
           Call {practice.phone}
         </a>

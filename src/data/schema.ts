@@ -40,6 +40,7 @@ export const practiceSchema: Schema = {
     addressCountry: 'US',
   },
   hasMap: directionsUrl,
+  sameAs: [practice.instagramUrl],
   openingHoursSpecification: officeHours.flatMap(({ schema }) =>
     schema ? [{ '@type': 'OpeningHoursSpecification', ...schema }] : []),
   areaServed: { '@type': 'City', name: 'Carrollton, Georgia' },

@@ -1,5 +1,6 @@
 import AppointmentForm from "../components/AppointmentForm";
 import HoursList from "../components/HoursList";
+import InstagramLink from "../components/InstagramLink";
 import Reveal from "../components/Reveal";
 import SEO from "../components/SEO";
 import { directionsUrl, mapEmbedUrl, practice } from "../data/practice";
@@ -39,6 +40,7 @@ export default function Contact() {
                   <a href="tel:+17708320089" className="hover:text-gray-900">(770) 832-0089</a>
                 </p>
                 <p className="text-sm text-gray-600 mt-1">Fax: (770) 830-9531</p>
+                <InstagramLink className="mt-2 text-lg text-gray-700" />
               </div>
             </Reveal>
 

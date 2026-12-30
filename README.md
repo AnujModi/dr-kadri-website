@@ -29,7 +29,7 @@ For a repeatable install using the committed lockfile, use `npm ci` instead of `
 - Video autoplay after opening the presentation or selecting a chapter; native playback controls remain available if a browser blocks autoplay.
 - Native dialog keyboard handling, Escape-to-close, scroll locking, and focus restoration.
 - Every page is prerendered to HTML with its own title, description, canonical, and structured data; the sitemap is generated from the same route list.
-- Appointment request form (Formspree, or the visitor's email app when no form ID is set).
+- Appointment request form (Formspree with a Cloudflare Turnstile bot check, or the visitor's email app until both IDs in `.env.example` are set).
 
 ## Stack
 

@@ -40,6 +40,14 @@ test('Given a phone, when the booking bar is used, then the appointment form is 
   await expect(page.getByRole('heading', { name: 'Request an appointment' })).toBeInViewport();
 });
 
+test('Given any page, when the footer is reached, then it links to Instagram and shows the hours', async ({ page }) => {
+  await page.goto('/');
+  const footer = page.locator('footer');
+  await expect(footer.getByRole('link', { name: /@carrolltonperio/ })).toHaveAttribute('href', 'https://www.instagram.com/carrolltonperio/');
+  await expect(footer.getByText(/Monday & Wednesday: 8:00 am – 5:00 pm/)).toBeVisible();
+  await expect(footer.getByText(/Tuesday & Thursday: 8:00 am – 3:00 pm/)).toBeVisible();
+});
+
 test('Given an open mobile menu, when Escape is pressed, then it closes', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'The menu button is for small screens');
   await page.goto('/');
