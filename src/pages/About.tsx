@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import Reveal from "../components/Reveal";
+import SEO from "../components/SEO";
+import { seoData } from "../data/seoData";
 import { doctorData } from "../data/doctorData";
 
 const doctors = [
@@ -18,6 +20,7 @@ const doctors = [
 export default function About() {
   return (
     <section className="py-16 sm:py-24 px-6 sm:px-12 max-w-7xl mx-auto">
+      <SEO {...seoData.about} />
       <Reveal width="100%">
         <header className="max-w-3xl mb-16">
           <p className="text-xs uppercase tracking-[0.3em] text-gray-500 mb-6">Two doctors. A shared commitment.</p>

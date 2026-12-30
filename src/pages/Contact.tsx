@@ -11,7 +11,7 @@ export default function Contact() {
         {/* Left Side: Info */}
         <div className="flex-1 space-y-12">
           <Reveal>
-            <h2 className="text-5xl font-display italic mb-8 text-gray-800">Get in touch.</h2>
+            <h1 className="text-5xl font-display italic mb-8 text-gray-800">Get in touch.</h1>
             <p className="text-gray-500 font-light max-w-sm">
               We are currently accepting new patients. Reach out to schedule your initial consultation.
             </p>
@@ -20,14 +20,14 @@ export default function Contact() {
           <div className="space-y-8">
             <Reveal>
               <div>
-                <h4 className="text-xs uppercase tracking-widest text-gray-400 mb-2">Location</h4>
+                <h2 className="text-xs uppercase tracking-widest text-gray-400 mb-2">Location</h2>
                 <p className="text-lg text-gray-700">530 Newnan Street<br />Carrollton, GA 30117</p>
               </div>
             </Reveal>
 
             <Reveal>
               <div>
-                <h4 className="text-xs uppercase tracking-widest text-gray-400 mb-2">Contact</h4>
+                <h2 className="text-xs uppercase tracking-widest text-gray-400 mb-2">Contact</h2>
                 <p className="text-lg text-gray-700">
                   <a href="mailto:info@carrolltonperio.com" className="underline hover:text-gray-900">info@carrolltonperio.com</a>
                 </p>
@@ -40,7 +40,7 @@ export default function Contact() {
 
             <Reveal>
               <div>
-                <h4 className="text-xs uppercase tracking-widest text-gray-400 mb-2">Office Hours</h4>
+                <h2 className="text-xs uppercase tracking-widest text-gray-400 mb-2">Office Hours</h2>
                 <p className="text-gray-700 leading-relaxed">
                   Monday - Friday<br />
                   <span className="text-gray-500">By Appointment</span>
@@ -53,9 +53,9 @@ export default function Contact() {
         {/* Right Side: Additional Info */}
         <div className="flex-1 bg-gray-50 p-10 rounded-sm">
           <Reveal>
-            <h3 className="text-2xl font-display italic text-gray-800 mb-6">
+            <h2 className="text-2xl font-display italic text-gray-800 mb-6">
               Schedule Your Appointment
-            </h3>
+            </h2>
             <p className="text-gray-600 mb-6 leading-relaxed">
               The first step towards a beautiful, healthy smile is to schedule an appointment.
               Please contact our office by phone or email to schedule your consultation.
@@ -101,7 +101,7 @@ export default function Contact() {
       <div className="mt-20 sm:mt-32 w-full">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-6">
           <div>
-            <h3 className="text-2xl font-display italic text-gray-800">Find our office</h3>
+            <h2 className="text-2xl font-display italic text-gray-800">Find our office</h2>
             <p className="mt-2 text-sm text-gray-600">530 Newnan Street, Carrollton, GA 30117</p>
           </div>
           <a

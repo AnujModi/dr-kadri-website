@@ -1,15 +1,12 @@
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
+import { seoData } from "../data/seoData";
 
 export default function NotFound() {
 
   return (
     <>
-      <SEO
-        title="Page Not Found | Carrollton Periodontics"
-        description="The page you are looking for could not be found."
-        noindex={true}
-      />
+      <SEO {...seoData.notFound} noindex />
 
       <section
         className="

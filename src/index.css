@@ -27,3 +27,30 @@ body {
     color: #1a1a1a;
   }
 }
+
+/* Motion lives in CSS so pages stay readable before (or without) JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-fade { animation: page-fade 0.3s ease-out; }
+  .menu-slide { animation: menu-slide 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+.scroll-progress { transform: scaleX(0); }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes page-fade { from { opacity: 0; } }
+@keyframes menu-slide { from { transform: translateX(100%); } }
+@keyframes reveal { from { opacity: 0.2; transform: translateY(40px); } }
+@keyframes scroll-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }

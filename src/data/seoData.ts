@@ -1,70 +1,96 @@
+import { practice } from './practice';
+
 export interface PageSEO {
   title: string;
   description: string;
-  keywords: string;
-  image?: string;
 }
 
-export const seoData: Record<string, PageSEO> = {
+export const seoData = {
   home: {
-    title: 'Carrollton Periodontics | Expert Periodontal Care & Dental Implants in Carrollton, GA',
-    description: 'Leading periodontal specialists in Carrollton, GA. Dr. Donna Thomas-Moses & Dr. Hazeka Kadri provide expert care in gum disease treatment, dental implants, and cosmetic periodontal procedures. Accepting new patients.',
-    keywords: 'periodontics Carrollton GA, dental implants Carrollton, gum disease treatment, periodontist near me, Dr. Donna Thomas-Moses, Dr. Hazeka Kadri, Carrollton dentist, dental implants Georgia, periodontal specialist, gum specialist, implant dentistry, Carrollton periodontal office',
-    image: '/images/carousel/Moses-031-2000x680.jpeg',
+    title: 'Periodontist & Dental Implants in Carrollton, GA | Carrollton Periodontics',
+    description: 'Periodontists Dr. Donna Thomas-Moses and Dr. Hazeka Kadri treat gum disease and provide gum grafting and dental implants in Carrollton, GA. Call (770) 832-0089.',
   },
   contact: {
-    title: 'Contact Us | Carrollton Periodontics - Schedule Your Appointment Today',
-    description: 'Schedule an appointment with Carrollton Periodontics. Located at 530 Newnan Street, Carrollton, GA 30117. Call (770) 832-0089. Accepting new patients, consultations available.',
-    keywords: 'contact periodontist Carrollton, schedule appointment, periodontics office hours, Carrollton GA dentist, emergency periodontal care, new patient appointment, dental consultation Carrollton, periodontal office location',
+    title: 'Contact & Appointment Requests | Carrollton Periodontics',
+    description: 'Request an appointment at Carrollton Periodontics, 530 Newnan Street, Carrollton, GA 30117. Call (770) 832-0089 for hours, directions, and scheduling.',
   },
   about: {
-    title: 'About Our Practice | Carrollton Periodontics',
-    description: 'Learn about our periodontal practice, our commitment to excellence, and advanced treatment techniques in Carrollton, GA.',
-    keywords: 'about Carrollton Periodontics, periodontal practice, dental practice Carrollton GA',
+    title: 'About Our Periodontal Practice | Carrollton Periodontics',
+    description: 'Meet the two doctors behind Carrollton Periodontics, their training, and their shared approach to patient-centered periodontal care in Carrollton, GA.',
   },
   patientInfo: {
-    title: 'Patient Information | Carrollton Periodontics',
-    description: 'Important information for new and existing patients including forms, insurance, and what to expect during your visit.',
-    keywords: 'patient information, dental forms, insurance, periodontal care instructions',
+    title: 'New Patient Information & FAQs | Carrollton Periodontics',
+    description: 'Plan your first visit to Carrollton Periodontics: what to bring, scheduling, insurance, patient forms, comfort options, and answers to common questions.',
   },
   periodontalDisease: {
-    title: 'Periodontal Disease Treatment | Expert Gum Disease Care in Carrollton, GA',
-    description: 'Comprehensive periodontal disease treatment including diagnosis, prevention, and advanced therapies for gum disease. Early detection and treatment can save your teeth and improve overall health.',
-    keywords: 'gum disease, periodontal disease, gingivitis, periodontitis treatment, Carrollton GA, bleeding gums, receding gums, gum infection, bone loss, periodontal therapy, deep cleaning, scaling root planing',
+    title: 'Gum Disease Treatment in Carrollton, GA | Carrollton Periodontics',
+    description: 'What periodontal (gum) disease is, the warning signs, how it progresses, and how our Carrollton, GA periodontists diagnose and treat it.',
   },
   nonSurgical: {
-    title: 'Non-Surgical Procedures | Carrollton Periodontics',
-    description: 'Advanced non-surgical periodontal treatments including scaling, root planing, and laser therapy.',
-    keywords: 'non-surgical periodontal treatment, scaling and root planing, laser gum therapy, Carrollton',
+    title: 'Non-Surgical Gum Treatment in Carrollton, GA | Carrollton Periodontics',
+    description: 'Non-surgical periodontal care in Carrollton, GA, including scaling and root planing, periodontal maintenance, bruxism treatment, and cone beam CT scans.',
   },
   surgical: {
-    title: 'Surgical Procedures | Advanced Periodontal Surgery in Carrollton, GA',
-    description: 'Expert surgical periodontal procedures including gum grafting, crown lengthening, bone grafting, and regenerative treatments. Minimally invasive techniques with advanced technology for optimal results.',
-    keywords: 'periodontal surgery, gum grafting, crown lengthening, bone grafting, Carrollton GA, dental implant surgery, tissue regeneration, cosmetic gum surgery, gummy smile correction, pocket reduction surgery, sinus lift, ridge augmentation',
+    title: 'Periodontal Surgery in Carrollton, GA | Carrollton Periodontics',
+    description: 'Conservative periodontal surgery in Carrollton, GA: gum grafting, bone grafting, crown lengthening, tooth extractions, and dental implants.',
   },
   tmj: {
-    title: 'TMJ Treatment | TMD Therapy & Jaw Pain Relief in Carrollton, GA',
-    description: 'Comprehensive TMJ disorder diagnosis and treatment options to relieve jaw pain and dysfunction. Expert care for temporomandibular joint problems, headaches, and bite disorders.',
-    keywords: 'TMJ treatment, TMD, jaw pain, temporomandibular joint, Carrollton, TMJ specialist, jaw disorder, bite problems, TMJ headaches, jaw clicking, jaw locking, occlusal therapy, TMJ appliance',
+    title: 'TMJ Treatment in Carrollton, GA | Carrollton Periodontics',
+    description: 'Learn about TMJ disorders, common symptoms such as jaw pain and clicking, and the treatment options available at our Carrollton, GA office.',
   },
   referringDoctors: {
-    title: 'Referring Doctors | Carrollton Periodontics',
-    description: 'Information for dental professionals referring patients for specialized periodontal care.',
-    keywords: 'referring doctors, dental referrals, periodontal specialists, professional referrals',
+    title: 'For Referring Doctors | Carrollton Periodontics',
+    description: 'Referral form and professional resources for dentists referring patients to Carrollton Periodontics & Implant Dentistry in Carrollton, GA.',
   },
   ourTeam: {
-    title: 'Our Team | Carrollton Periodontics',
-    description: 'Meet our experienced team of periodontal specialists and staff dedicated to your oral health.',
-    keywords: 'periodontal team, Dr. Donna Thomas-Moses, Dr. Hazeka Kadri, dental staff Carrollton',
+    title: 'Our Periodontists | Carrollton Periodontics',
+    description: 'Meet Dr. Donna Thomas-Moses and Dr. Hazeka Kadri, the periodontists at Carrollton Periodontics & Implant Dentistry in Carrollton, GA.',
   },
   teamStaff: {
-    title: 'Our Staff | Carrollton Periodontics',
-    description: 'Meet our friendly and professional dental staff committed to providing exceptional patient care.',
-    keywords: 'dental staff, office team, patient care, Carrollton periodontics',
+    title: 'Meet Our Hygienists & Staff | Carrollton Periodontics',
+    description: 'Meet the hygienists, surgical assistant, and coordinators who look after patients at Carrollton Periodontics in Carrollton, GA.',
   },
   officeTour: {
     title: 'Office Tour | Carrollton Periodontics',
-    description: 'Take a virtual tour of our modern, comfortable periodontal office in Carrollton, GA.',
-    keywords: 'office tour, dental office, Carrollton periodontics facility',
+    description: 'See photos of our periodontal office at 530 Newnan Street in Carrollton, GA before your first visit.',
   },
+  'dr-moses': {
+    title: 'Dr. Donna Thomas-Moses, Periodontist | Carrollton Periodontics',
+    description: 'Dr. Donna Thomas-Moses, DMD, has practiced periodontics in Carrollton, Georgia since 1992. Read about her training, service, and affiliations.',
+  },
+  'dr-hazeka': {
+    title: 'Dr. Hazeka Kadri, Periodontist | Carrollton Periodontics',
+    description: 'Dr. Hazeka Kadri trained in periodontics and periodontal prosthesis at the University of Pennsylvania. Read about her education and approach to care.',
+  },
+  disclaimer: {
+    title: 'Disclaimer & Privacy Policy | Carrollton Periodontics',
+    description: 'Website disclaimer, privacy policy, and accessibility information for Carrollton Periodontics & Implant Dentistry.',
+  },
+  notFound: {
+    title: 'Page Not Found | Carrollton Periodontics',
+    description: 'The page you are looking for could not be found.',
+  },
+} satisfies Record<string, PageSEO>;
+
+// Hand-written summaries for the pages patients search for most.
+const sectionDescriptions: Record<string, string> = {
+  'dental-implants': 'Dental implants in Carrollton, GA: how they replace missing teeth, placement, bone grafting, overdentures, aftercare, and cost considerations.',
+  'gingival-grafting': 'Gum grafting in Carrollton, GA for gum recession: why it is recommended, how the procedure works, and what to expect afterwards.',
+  'bone-grafting': 'Bone grafting in Carrollton, GA to rebuild lost jaw bone and prepare for dental implants, including ridge, sinus, and socket procedures.',
+  'crown-lengthening': 'Crown lengthening in Carrollton, GA: when it is needed for a restoration or a “gummy smile”, and what the procedure involves.',
+  'scaling-root-planing': 'Scaling and root planing, also called deep cleaning, treats gum disease without surgery. See what the procedure involves at our Carrollton office.',
+  'patient-testimonials': 'Read what patients have written about their care at Carrollton Periodontics in Carrollton, GA.',
+  'frequently-asked-questions': 'Answers to common questions about periodontal visits: comfort, x-rays, insurance, surgery, and whether teeth can be saved.',
 };
+
+interface SectionLike { id: string; title: string; introContent?: string; content?: string }
+
+/** Unique title and description for a page that is generated from treatment or patient data. */
+export function sectionSeo(item: SectionLike): PageSEO {
+  const text = (item.introContent || item.content || item.title).replace(/\s+/g, ' ').trim();
+  const summary = text.length <= 155 ? text : `${text.slice(0, 154).replace(/\s+\S*$/, '').replace(/[,;:–-]$/, '')}…`;
+  return {
+    title: `${item.title} | ${practice.shortName}, GA`,
+    description: sectionDescriptions[item.id] ?? summary,
+  };
+}

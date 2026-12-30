@@ -5,19 +5,18 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir node_modules/.ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:media": "node scripts/check-media.mjs",
-    "check": "npm run lint && npm run test && npm run test:media && npm run build && node scripts/check-media.mjs --dist && npm run test:e2e"
+    "check": "npm run lint && npm run test && npm run test:media && npm run build && node scripts/check-media.mjs --dist && npm run test:e2e",
+    "images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.18",
-    "framer-motion": "^12.23.26",
-    "lucide-react": "^0.563.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-router-dom": "^7.11.0"
@@ -32,22 +31,18 @@
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",
-    "autoprefixer": "^10.4.23",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
     "jsdom": "^29.1.1",
-    "postcss": "^8.5.6",
     "rollup-plugin-visualizer": "^7.0.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.1.18",
     "terser": "^5.47.1",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
     "vite": "npm:rolldown-vite@7.2.5",
-    "vite-imagetools": "^10.0.0",
-    "vite-plugin-compression": "^0.5.1",
-    "vite-plugin-singlefile": "^2.3.0",
     "vitest": "^5.0.3"
   },
   "overrides": {

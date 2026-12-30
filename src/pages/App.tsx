@@ -1,6 +1,5 @@
 import { useState, lazy, Suspense } from "react";
-import { Routes, Route, useLocation, Link } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { Routes, Route, useLocation, Link, Navigate } from "react-router-dom";
 import { useGoogleAnalytics } from "../hooks/useGoogleAnalytics";
 
 // Eager load critical components (above-the-fold)
@@ -11,7 +10,6 @@ import MobileMenu from "../components/MobileMenu";
 import ScrollProgress from "../components/ScrollProgress";
 import ScrollToTop from "../components/ScrollToTop";
 import Footer from "../components/Footer";
-import StructuredData from "../components/StructuredData";
 
 // Lazy load non-critical route components
 const Contact = lazy(() => import("./Contact"));
@@ -28,13 +26,6 @@ const TMJ = lazy(() => import("./TMJ"));
 const ReferringDoctors = lazy(() => import("./ReferringDoctors"));
 const Disclaimer = lazy(() => import("./Disclaimer"));
 
-// Loading fallback component
-const LoadingFallback = () => (
-  <div className="min-h-screen flex items-center justify-center">
-    <div className="text-gray-500 text-sm uppercase tracking-widest">Loading...</div>
-  </div>
-);
-
 export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
@@ -44,7 +35,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-cream">
-      <StructuredData />
       <ScrollProgress />
       <ScrollToTop />
 
@@ -104,99 +94,31 @@ export default function App() {
         </button>
       </nav>
 
-      <AnimatePresence>
-        {isMenuOpen && (
-          <MobileMenu onClose={() => setIsMenuOpen(false)} />
-        )}
-      </AnimatePresence>
+      {isMenuOpen && <MobileMenu onClose={() => setIsMenuOpen(false)} />}
 
       <main>
-        <AnimatePresence mode="wait">
+        {/* One boundary: the current page stays visible while the next one loads. */}
+        <Suspense>
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<PageTransition><Home /></PageTransition>} />
-            <Route path="/contact" element={
-              <Suspense fallback={<LoadingFallback />}>
-                <PageTransition><Contact /></PageTransition>
-              </Suspense>
-            } />
-            <Route path="/about" element={
-              <Suspense fallback={<LoadingFallback />}>
-                <PageTransition><About /></PageTransition>
-              </Suspense>
-            } />
-            <Route path="/patient-info" element={
-              <Suspense fallback={<LoadingFallback />}>
-                <PageTransition><PatientInfo /></PageTransition>
-              </Suspense>
-            } />
-            <Route path="/periodontal-disease" element={
-              <Suspense fallback={<LoadingFallback />}>
-                <PageTransition><PeriodontalDisease /></PageTransition>
-              </Suspense>
-            } />
-            <Route path="/non-surgical-procedures" element={
-              <Suspense fallback={<LoadingFallback />}>
-                <PageTransition><NonSurgicalProcedures /></PageTransition>
-              </Suspense>
-            } />
-            <Route path="/surgical-procedures" element={
-              <Suspense fallback={<LoadingFallback />}>
-                <PageTransition><SurgicalProcedures /></PageTransition>
-              </Suspense>
-            } />
-            <Route path="/tmj" element={
-              <Suspense fallback={<LoadingFallback />}>
-                <PageTransition><TMJ /></PageTransition>
-              </Suspense>
-            } />
-            <Route path="/referring-doctors" element={
-              <Suspense fallback={<LoadingFallback />}>
-                <PageTransition><ReferringDoctors /></PageTransition>
-              </Suspense>
-            } />
-            <Route path="/disclaimer" element={
-              <Suspense fallback={<LoadingFallback />}>
-                <PageTransition><Disclaimer /></PageTransition>
-              </Suspense>
-            } />
-            <Route path="/our-team" element={
-              <Suspense fallback={<LoadingFallback />}>
-                <PageTransition><OurTeam /></PageTransition>
-              </Suspense>
-            } />
-            <Route path="/our-team/staff" element={
-              <Suspense fallback={<LoadingFallback />}>
-                <PageTransition><TeamStaff /></PageTransition>
-              </Suspense>
-            } />
-            <Route path="/our-team/office-tour" element={
-              <Suspense fallback={<LoadingFallback />}>
-                <PageTransition><OfficeTour /></PageTransition>
-              </Suspense>
-            } />
-            <Route path="/our-team/:id" element={
-              <Suspense fallback={<LoadingFallback />}>
-                <PageTransition><DoctorBio /></PageTransition>
-              </Suspense>
-            } />
-            {/* Legacy route redirect */}
-            <Route path="/meet-:id" element={
-              <Suspense fallback={<LoadingFallback />}>
-                <PageTransition><DoctorBio /></PageTransition>
-              </Suspense>
-            } />
-
-            {/* This catch-all route redirects any unknown URL to Home */}
-            <Route
-                path="*"
-                element={
-                    <PageTransition>
-                        <NotFound />
-                    </PageTransition>
-                }
-            />
+            <Route path="/contact" element={<PageTransition><Contact /></PageTransition>} />
+            <Route path="/about" element={<PageTransition><About /></PageTransition>} />
+            <Route path="/patient-info/:section?" element={<PageTransition><PatientInfo /></PageTransition>} />
+            <Route path="/periodontal-disease/:section?" element={<PageTransition><PeriodontalDisease /></PageTransition>} />
+            <Route path="/non-surgical-procedures/:section?" element={<PageTransition><NonSurgicalProcedures /></PageTransition>} />
+            <Route path="/surgical-procedures/:section?" element={<PageTransition><SurgicalProcedures /></PageTransition>} />
+            <Route path="/tmj" element={<PageTransition><TMJ /></PageTransition>} />
+            <Route path="/referring-doctors/:section?" element={<PageTransition><ReferringDoctors /></PageTransition>} />
+            <Route path="/disclaimer" element={<PageTransition><Disclaimer /></PageTransition>} />
+            <Route path="/our-team" element={<PageTransition><OurTeam /></PageTransition>} />
+            <Route path="/our-team/staff" element={<PageTransition><TeamStaff /></PageTransition>} />
+            <Route path="/our-team/office-tour" element={<PageTransition><OfficeTour /></PageTransition>} />
+            <Route path="/our-team/:id" element={<PageTransition><DoctorBio /></PageTransition>} />
+            <Route path="/meet-dr-moses" element={<Navigate to="/our-team/dr-moses" replace />} />
+            <Route path="/meet-dr-hazeka" element={<Navigate to="/our-team/dr-hazeka" replace />} />
+            <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
           </Routes>
-        </AnimatePresence>
+        </Suspense>
       </main>
       <Footer />
     </div>

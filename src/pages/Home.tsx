@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import Reveal from "../components/Reveal";
 import SEO from "../components/SEO";
+import { practiceSchema } from "../data/schema";
+import { seoData } from "../data/seoData";
 
 const carouselImages = [
   "/images/carrollton-doctors.png",
@@ -23,23 +24,10 @@ export default function Home() {
 
   return (
     <>
-      <SEO
-        title="Carrollton Periodontics | Expert Periodontal Care & Dental Implants"
-        description="Leading periodontal specialists in Carrollton, GA. Dr. Donna Thomas-Moses & Dr. Hazeka Kadri provide expert care in gum disease treatment, dental implants, and cosmetic periodontal procedures."
-        keywords="periodontics Carrollton GA, dental implants, gum disease treatment, periodontist, Dr. Donna Thomas-Moses, Dr. Hazeka Kadri, Carrollton dentist"
-        image="/images/carrollton-doctors.png"
-      />
+      <SEO {...seoData.home} schema={[practiceSchema]} />
       {/* Hero Carousel with Ken Burns Effect */}
       <div className="relative w-full aspect-[1394/1128] md:aspect-auto md:h-[600px] bg-slate-900 overflow-hidden">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentIndex}
-            className="absolute inset-0"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1 }}
-          >
+          <div key={currentIndex} className="absolute inset-0">
             {currentIndex === 0 && (
               <div aria-hidden="true" className="absolute inset-0 hidden md:block pointer-events-none">
                 <img
@@ -50,7 +38,7 @@ export default function Home() {
                 <div className="absolute inset-0 bg-slate-900/20" />
               </div>
             )}
-            <motion.img
+            <img
               src={carouselImages[currentIndex]}
               alt={currentIndex === 0
                 ? "Dr. Donna Thomas-Moses and Dr. Hazeka Kadri outside Carrollton Periodontics & Dental Implants, home of TMJ Health of Georgia"
@@ -58,18 +46,8 @@ export default function Home() {
               className={`relative w-full h-full ${currentIndex === 0 ? "object-contain" : "object-cover"}`}
               loading="eager"
               fetchPriority={currentIndex === 0 ? "high" : "auto"}
-              initial={{ scale: 1, x: 0 }}
-              animate={{
-                scale: currentIndex === 0 ? 1 : 1.1,
-                x: currentIndex === 0 ? 0 : currentIndex % 2 === 0 ? -20 : 20
-              }}
-              transition={{
-                duration: 8,
-                ease: "linear"
-              }}
             />
-          </motion.div>
-        </AnimatePresence>
+          </div>
 
         {/* Overlay gradient */}
         {currentIndex !== 0 && <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />}

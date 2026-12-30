@@ -1,49 +1,28 @@
-import { useParams, Navigate, Link, useLocation } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { doctorData } from "../data/doctorData";
+import NotFound from "./NotFound";
 import Reveal from "../components/Reveal";
-
-const teamNavItems = [
-  { label: "Meet Dr. Thomas-Moses", path: "/our-team/dr-moses" },
-  { label: "Meet Dr. Hazeka Kadri", path: "/our-team/dr-hazeka" },
-  { label: "Meet The Team", path: "/our-team/staff" },
-  { label: "Office Tour", path: "/our-team/office-tour" },
-];
+import SEO from "../components/SEO";
+import TeamNav from "../components/TeamNav";
+import { seoData } from "../data/seoData";
 
 export default function DoctorBio() {
   const { id } = useParams();
-  const location = useLocation();
   // We look for the doctor in our data object using the URL ID
   const doctor = doctorData[id as keyof typeof doctorData];
 
-  // If the URL is /meet-random-name, it redirects back to the team page
-  if (!doctor) return <Navigate to="/our-team" />;
+  if (!doctor) return <NotFound />;
 
   return (
-    <section className="py-24 px-12 max-w-7xl mx-auto min-h-screen">
-      <div className="flex flex-col md:flex-row gap-20">
+    <section className="py-12 md:py-24 px-6 sm:px-12 max-w-7xl mx-auto min-h-screen">
+      <SEO {...seoData[id as keyof typeof doctorData]} />
+      <div className="flex flex-col md:flex-row gap-12 md:gap-20">
 
         {/* Sidebar Navigation */}
-        <aside className="md:w-64 shrink-0">
-          <div className="sticky top-32 space-y-2">
-            <h3 className="text-[10px] uppercase tracking-[0.3em] text-gray-500 mb-8">Our Team</h3>
-            {teamNavItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`block w-full text-left py-3 text-sm transition-all border-l-2 pl-4 ${
-                  location.pathname === item.path
-                    ? "border-gray-800 text-gray-800 font-medium"
-                    : "border-gray-200 text-gray-400 hover:border-gray-400 hover:text-gray-600"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-        </aside>
+        <TeamNav />
 
         {/* Main Content */}
-        <main className="flex-1">
+        <div className="flex-1">
           {/* Quote Section */}
           {doctor.quote && (
             <Reveal>
@@ -90,7 +69,7 @@ export default function DoctorBio() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-12 border-t border-gray-200 pt-12">
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-widest mb-4 text-gray-700">Education</h4>
+                  <h2 className="text-xs font-bold uppercase tracking-widest mb-4 text-gray-700">Education</h2>
                   <ul className="text-sm space-y-2 text-gray-600">
                     {doctor.education.map((item, i) => (
                       <li key={i}>• {item}</li>
@@ -98,7 +77,7 @@ export default function DoctorBio() {
                   </ul>
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-widest mb-4 text-gray-700">Professional Affiliations</h4>
+                  <h2 className="text-xs font-bold uppercase tracking-widest mb-4 text-gray-700">Professional Affiliations</h2>
                   <ul className="text-sm space-y-2 text-gray-600">
                     {doctor.memberships.map((item, i) => (
                       <li key={i}>• {item}</li>
@@ -108,7 +87,7 @@ export default function DoctorBio() {
               </div>
             </div>
           </div>
-        </main>
+        </div>
 
       </div>
     </section>

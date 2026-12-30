@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { type ReactNode } from "react";
 
 interface Props {
@@ -6,21 +5,7 @@ interface Props {
   width?: "fit-content" | "100%";
 }
 
+/** Scroll-in effect done in CSS, so content is visible without JavaScript. */
 export default function Reveal({ children, width = "fit-content" }: Props) {
-  return (
-    <div style={{ position: "relative", width, overflow: "hidden" }}>
-      <motion.div
-        variants={{
-          hidden: { opacity: 0, y: 75 },
-          visible: { opacity: 1, y: 0 },
-        }}
-        initial="hidden"
-        whileInView="visible"
-        transition={{ duration: 0.5, delay: 0.25 }}
-        viewport={{ once: true }} // Only animate the first time it's seen
-      >
-        {children}
-      </motion.div>
-    </div>
-  );
+  return <div className="reveal max-w-full" style={{ width }}>{children}</div>;
 }

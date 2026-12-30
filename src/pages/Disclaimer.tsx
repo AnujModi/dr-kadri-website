@@ -1,8 +1,11 @@
 import Reveal from "../components/Reveal";
+import SEO from "../components/SEO";
+import { seoData } from "../data/seoData";
 
 export default function Disclaimer() {
   return (
-    <section className="py-24 px-12 max-w-4xl mx-auto min-h-screen">
+    <section className="py-12 md:py-24 px-6 sm:px-12 max-w-4xl mx-auto min-h-screen">
+      <SEO {...seoData.disclaimer} />
       <Reveal>
         <h1 className="text-5xl font-display italic text-gray-800 mb-12">
           Disclaimer & Privacy Policy
@@ -40,14 +43,14 @@ export default function Disclaimer() {
             Privacy Policy
           </h2>
           <p className="text-gray-600 text-sm mb-6">
-            For https://www.carrolltonperio.com
+            For https://carrolltonperio.com
           </p>
           <div className="text-gray-700 font-light leading-loose text-lg space-y-4">
             <p>
               If you require any more information or have any questions about our privacy policy,
-              please feel free to contact us. At https://www.carrolltonperio.com, the privacy of our
+              please feel free to contact us. At https://carrolltonperio.com, the privacy of our
               visitors is of extreme importance to us. This privacy policy document outlines the types
-              of personal information that is received and collected by https://www.carrolltonperio.com
+              of personal information that is received and collected by https://carrolltonperio.com
               and how it is used.
             </p>
           </div>
@@ -98,7 +101,7 @@ export default function Disclaimer() {
           </h2>
           <div className="text-gray-700 font-light leading-loose text-lg">
             <p>
-              Like many other Web sites, https://www.carrolltonperio.com makes use of log files.
+              Like many other Web sites, https://carrolltonperio.com makes use of log files.
               The information inside the log files includes internet protocol (IP) addresses, type of
               browser, Internet Service Provider (ISP), date/time stamp, referring/exit pages, and
               number of clicks to analyze trends, administer the site, track user's movement around
@@ -122,7 +125,7 @@ export default function Disclaimer() {
             </p>
             <p>
               If this website does not meet your needs, please contact us at{" "}
-              <a href="tel:770-832-0089" className="text-amber-700 hover:text-amber-800 font-medium">
+              <a href="tel:+17708320089" className="text-amber-700 hover:text-amber-800 font-medium">
                 (770) 832-0089
               </a>{" "}
               for assistance.
@@ -134,16 +137,16 @@ export default function Disclaimer() {
       {/* Contact Card */}
       <Reveal>
         <div className="bg-gray-50 border border-gray-200 rounded-lg p-8 mt-12">
-          <h3 className="text-xl font-display italic text-gray-800 mb-4">
+          <h2 className="text-xl font-display italic text-gray-800 mb-4">
             Questions About This Policy?
-          </h3>
+          </h2>
           <p className="text-gray-700 font-light mb-4">
             If you have any questions regarding this disclaimer or privacy policy, please contact us:
           </p>
           <div className="space-y-2 text-gray-700">
             <p>
               <span className="font-medium">Phone:</span>{" "}
-              <a href="tel:770-832-0089" className="text-amber-700 hover:text-amber-800">
+              <a href="tel:+17708320089" className="text-amber-700 hover:text-amber-800">
                 (770) 832-0089
               </a>
             </p>
