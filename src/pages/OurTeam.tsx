@@ -4,6 +4,7 @@ import SEO from "../components/SEO";
 import TeamNav from "../components/TeamNav";
 import { seoData } from "../data/seoData";
 import { doctorData } from "../data/doctorData";
+import Img from "../components/Img";
 
 const doctors = [
   {
@@ -49,25 +50,25 @@ export default function OurTeam() {
                 <div className="aspect-[4/5] bg-gray-100 overflow-hidden mb-6 border border-gray-200">
                   <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
                     {doc.image ? (
-                      <img
+                      <Img
                         src={doc.image}
                         alt={`Portrait of ${doc.name}`}
+                        sizes="(min-width: 1280px) 400px, (min-width: 768px) 35vw, 100vw"
                         className="w-full h-full object-cover"
-                        loading="lazy"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-gray-400 italic">
+                      <div className="w-full h-full flex items-center justify-center text-gray-600 italic">
                         [Image Placeholder]
                       </div>
                     )}
                   </div>
                 </div>
                 <Reveal>
-                  <span className="text-xs uppercase tracking-[0.2em] text-gray-500">{doc.role}</span>
+                  <span className="text-xs uppercase tracking-[0.2em] text-gray-600">{doc.role}</span>
                   <h2 className="text-3xl font-display mt-2 group-hover:italic transition-all text-gray-800">
                     {doc.name} —
                   </h2>
-                  <p className="text-sm text-gray-500 mt-1">{doc.degree}</p>
+                  <p className="text-sm text-gray-600 mt-1">{doc.degree}</p>
                   <p className="text-sm text-gray-600 mt-3 leading-relaxed">{doc.intro}</p>
                 </Reveal>
               </Link>

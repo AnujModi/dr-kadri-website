@@ -41,7 +41,7 @@ export default function SectionLayout({ heading, subheading, base, items, active
   return (
     <section className="py-12 md:py-24 px-6 sm:px-12 max-w-7xl mx-auto min-h-screen overflow-x-clip">
       <div className="flex flex-col md:flex-row gap-12 md:gap-20">
-        <aside className="md:w-64 shrink-0">
+        <aside className="order-last md:order-first md:w-64 shrink-0">
           <nav aria-label={subheading ? `${heading} ${subheading}` : heading} className="md:sticky md:top-32 md:max-h-[calc(100vh-9rem)] md:overflow-y-auto">
             <p className={`text-[11px] uppercase tracking-[0.3em] text-gray-600 ${subheading ? 'mb-1' : 'mb-8'}`}>{heading}</p>
             {subheading && <p className="text-[11px] uppercase tracking-[0.2em] text-gray-600 mb-8">{subheading}</p>}

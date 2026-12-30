@@ -4,6 +4,7 @@ import { periodontalData } from "../data/periodontalData";
 import { sectionSeo, seoData } from "../data/seoData";
 import { useSection } from "../hooks/useSection";
 import NotFound from "./NotFound";
+import Img from "../components/Img";
 
 const BASE = "/periodontal-disease";
 
@@ -25,11 +26,11 @@ export default function PeriodontalDisease() {
           {active.image && (
             <div className="float-right ml-6 mb-4 w-48 md:w-64">
               <div className="overflow-hidden rounded-lg border border-gray-200 shadow-sm">
-                <img
+                <Img
                   src={active.image}
                   alt={active.title}
+                  sizes="(min-width: 768px) 256px, 192px"
                   className="w-full h-auto object-cover"
-                  loading="lazy"
                 />
               </div>
               {(active.id === "about-periodontal-disease" || active.id === "preventing-gum-disease") && (
@@ -53,7 +54,7 @@ export default function PeriodontalDisease() {
               <div className="aspect-video overflow-hidden rounded-lg border border-gray-200 shadow-sm">
                 <video
                   controls
-                  autoPlay
+                  preload="metadata"
                   muted
                   playsInline
                   className="w-full h-full object-cover"
@@ -81,7 +82,7 @@ export default function PeriodontalDisease() {
 
           {/* Anchor links */}
           <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
-            <h2 className="text-sm font-medium uppercase tracking-widest text-gray-500 mb-4">
+            <h2 className="text-sm font-medium uppercase tracking-widest text-gray-600 mb-4">
               Jump to Section
             </h2>
             <ul className="space-y-2">

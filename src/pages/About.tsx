@@ -3,6 +3,7 @@ import Reveal from "../components/Reveal";
 import SEO from "../components/SEO";
 import { seoData } from "../data/seoData";
 import { doctorData } from "../data/doctorData";
+import Img from "../components/Img";
 
 const doctors = [
   {
@@ -23,7 +24,7 @@ export default function About() {
       <SEO {...seoData.about} />
       <Reveal width="100%">
         <header className="max-w-3xl mb-16">
-          <p className="text-xs uppercase tracking-[0.3em] text-gray-500 mb-6">Two doctors. A shared commitment.</p>
+          <p className="text-xs uppercase tracking-[0.3em] text-gray-600 mb-6">Two doctors. A shared commitment.</p>
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display leading-tight mb-8">
             About Our <span className="italic">Practice</span>
           </h1>
@@ -38,9 +39,10 @@ export default function About() {
           <article key={id} aria-labelledby={`${id}-name`} className="min-w-0 flex flex-col">
             <Reveal width="100%">
               <div className="aspect-[4/5] bg-gray-100 overflow-hidden border border-gray-200 mb-8">
-                <img
+                <Img
                   src={doctor.image}
                   alt={`Portrait of ${doctor.name}`}
+                  sizes="(min-width: 1280px) 560px, (min-width: 768px) 45vw, 100vw"
                   className="w-full h-full object-cover object-top"
                 />
               </div>
@@ -48,7 +50,7 @@ export default function About() {
                 <h2 id={`${id}-name`} className="text-3xl lg:text-4xl font-display leading-tight text-gray-800 mb-4">
                   {doctor.name}
                 </h2>
-                <p className="text-xs uppercase tracking-[0.2em] leading-relaxed text-gray-500">{doctor.title}</p>
+                <p className="text-xs uppercase tracking-[0.2em] leading-relaxed text-gray-600">{doctor.title}</p>
                 {"credentials" in doctor && typeof doctor.credentials === "string" && (
                   <p className="text-sm leading-relaxed text-gray-600 mt-3">{doctor.credentials}</p>
                 )}
@@ -58,7 +60,7 @@ export default function About() {
             <div className="flex flex-col flex-1">
               <p className="text-gray-600 font-light leading-loose mb-8">{summary}</p>
               <div className="border-t border-gray-200 pt-8 mb-10">
-                <h3 className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-5">Education &amp; Training</h3>
+                <h3 className="text-xs uppercase tracking-[0.2em] text-gray-600 mb-5">Education &amp; Training</h3>
                 <ul className="space-y-3 text-sm text-gray-600 leading-relaxed">
                   {doctor.education.map((item) => <li key={item}>{item}</li>)}
                 </ul>

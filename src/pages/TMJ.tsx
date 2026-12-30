@@ -43,9 +43,8 @@ export default function TMJ() {
           <div className="aspect-video overflow-hidden rounded-lg border border-gray-200 shadow-sm">
             <video
               controls
-              autoPlay
+              preload="metadata"
               muted
-              loop
               playsInline
               className="w-full h-full object-cover"
             >

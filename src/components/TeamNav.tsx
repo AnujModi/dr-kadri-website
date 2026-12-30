@@ -10,7 +10,7 @@ const items = [
 export default function TeamNav() {
   const { pathname } = useLocation();
   return (
-    <aside className="md:w-64 shrink-0">
+    <aside className="order-last md:order-first md:w-64 shrink-0">
       <nav aria-label="Our team" className="md:sticky md:top-32 space-y-2">
         <p className="text-[11px] uppercase tracking-[0.3em] text-gray-600 mb-8">Our Team</p>
         {items.map(({ label, path }) => (

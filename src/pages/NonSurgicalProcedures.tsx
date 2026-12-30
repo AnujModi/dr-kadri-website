@@ -6,6 +6,7 @@ import { sectionPath } from "../data/sections";
 import { sectionSeo, seoData } from "../data/seoData";
 import { useSection } from "../hooks/useSection";
 import NotFound from "./NotFound";
+import Img from "../components/Img";
 
 const BASE = "/non-surgical-procedures";
 
@@ -75,9 +76,10 @@ export default function NonSurgicalProcedures() {
           {active.image && (
             <div className="float-right ml-6 mb-4 w-48 md:w-64">
               <div className="overflow-hidden rounded-lg border border-gray-200 shadow-sm">
-                <img
+                <Img
                   src={active.image}
                   alt={active.title}
+                  sizes="(min-width: 768px) 256px, 192px"
                   className="w-full h-auto object-cover"
                 />
               </div>
@@ -98,7 +100,7 @@ export default function NonSurgicalProcedures() {
               <div className="aspect-video overflow-hidden rounded-lg border border-gray-200 shadow-sm">
                 <video
                   controls
-                  autoPlay
+                  preload="metadata"
                   muted
                   playsInline
                   className="w-full h-full object-cover"
@@ -140,9 +142,10 @@ export default function NonSurgicalProcedures() {
                 <div className="my-8 flex justify-center gap-4">
                   {active.images.map((imgSrc, imgIdx) => (
                     <div key={imgIdx} className="overflow-hidden rounded-lg border border-gray-200 shadow-sm">
-                      <img
+                      <Img
                         src={imgSrc}
                         alt={`${active.title} illustration ${imgIdx + 1}`}
+                        sizes="(min-width: 768px) 256px, 192px"
                         className="w-auto h-40 md:h-48 object-contain"
                       />
                     </div>
@@ -163,9 +166,10 @@ export default function NonSurgicalProcedures() {
           {active.image && (
             <div className="float-right ml-6 mb-4 w-48 md:w-64">
               <div className="overflow-hidden rounded-lg border border-gray-200 shadow-sm">
-                <img
+                <Img
                   src={active.image}
                   alt={active.title}
+                  sizes="(min-width: 768px) 256px, 192px"
                   className="w-full h-auto object-cover"
                 />
               </div>

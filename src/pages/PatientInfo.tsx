@@ -7,6 +7,7 @@ import { patientInfo } from "../data/patientInfo";
 import { sectionSeo, seoData } from "../data/seoData";
 import { useSection } from "../hooks/useSection";
 import NotFound from "./NotFound";
+import Img from "../components/Img";
 
 const BASE = "/patient-info";
 const FAQ_ID = "frequently-asked-questions";
@@ -27,11 +28,11 @@ export default function PatientInfo() {
         {/* Image floated to the right */}
         {active.image && (
           <div className="float-right ml-6 mb-4 w-48 md:w-64 overflow-hidden rounded-lg border border-gray-200 shadow-sm">
-            <img
+            <Img
               src={active.image}
               alt={active.title}
+              sizes="(min-width: 768px) 256px, 192px"
               className="w-full h-auto object-cover"
-              loading="lazy"
             />
           </div>
         )}
@@ -49,7 +50,7 @@ export default function PatientInfo() {
       {/* Downloadable Forms */}
       {active.forms && (
         <div className="space-y-3 pt-4">
-          <h2 className="text-sm font-medium uppercase tracking-widest text-gray-500 mb-4">
+          <h2 className="text-sm font-medium uppercase tracking-widest text-gray-600 mb-4">
             Download Forms
           </h2>
           <ul className="space-y-3">
@@ -61,7 +62,7 @@ export default function PatientInfo() {
                   className="inline-flex items-center gap-2 text-gray-700 hover:text-gray-900 transition-colors group"
                 >
                   <svg
-                    className="w-5 h-5 text-gray-400 group-hover:text-gray-600"
+                    className="w-5 h-5 text-gray-600 group-hover:text-gray-600"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"

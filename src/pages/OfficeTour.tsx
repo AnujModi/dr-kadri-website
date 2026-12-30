@@ -3,6 +3,7 @@ import Reveal from "../components/Reveal";
 import SEO from "../components/SEO";
 import TeamNav from "../components/TeamNav";
 import { seoData } from "../data/seoData";
+import Img from "../components/Img";
 
 const officeImages = [
   "/images/office/Moses-001.jpeg",
@@ -59,10 +60,11 @@ export default function OfficeTour() {
           {/* Main Image Viewer */}
           <div className="relative mb-6 w-full">
             <div className="aspect-[16/10] bg-gray-100 overflow-hidden border border-gray-200 rounded-lg w-full max-w-full">
-                <img
+                <Img
                   key={selectedIndex}
                   src={officeImages[selectedIndex]}
                   alt={`Office photo ${selectedIndex + 1}`}
+                  sizes="(min-width: 1280px) 880px, (min-width: 768px) 65vw, 100vw"
                   className="w-full h-full object-cover"
                 />
             </div>
@@ -106,9 +108,10 @@ export default function OfficeTour() {
                       : "border-transparent opacity-60 hover:opacity-100"
                   }`}
                 >
-                  <img
+                  <Img
                     src={image}
                     alt={`Thumbnail ${index + 1}`}
+                    sizes="80px"
                     className="w-full h-full object-cover"
                   />
                 </button>

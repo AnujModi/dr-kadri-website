@@ -8,6 +8,7 @@ import { sectionPath } from "../data/sections";
 import { sectionSeo, seoData } from "../data/seoData";
 import { useSection } from "../hooks/useSection";
 import NotFound from "./NotFound";
+import Img from "../components/Img";
 
 const BASE = "/surgical-procedures";
 
@@ -83,18 +84,17 @@ export default function SurgicalProcedures() {
             <button type="button" onClick={() => setPresentationOpen(true)}
               aria-haspopup="dialog" aria-label="Open dental implants presentation"
               className="block my-6 rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-4 hover:opacity-90">
-              <img src={active.image} alt="Dental Implants Presentation" width="276" height="195"
+              <Img src={active.image} alt="Dental Implants Presentation" sizes="(min-width: 768px) 256px, 192px"
                 className="max-w-full rounded-lg border border-gray-200 shadow-sm" />
               <span className="block mt-2 text-sm underline">Watch presentation</span>
             </button>
           ) : active.image && (
             <div className="my-6">
-              <img
+              <Img
                 src={active.image}
                 alt={active.title}
+                sizes="(min-width: 768px) 256px, 192px"
                 className="w-full max-w-xs rounded-lg border border-gray-200 shadow-sm"
-                width="276"
-                height="195"
               />
             </div>
           )}
@@ -116,9 +116,10 @@ export default function SurgicalProcedures() {
           {active.image && (
             <div className="float-right ml-6 mb-4 w-48 md:w-64">
               <div className="overflow-hidden rounded-lg border border-gray-200 shadow-sm">
-                <img
+                <Img
                   src={active.image}
                   alt={active.title}
+                  sizes="(min-width: 768px) 256px, 192px"
                   className="w-full h-auto object-cover"
                 />
               </div>
@@ -139,9 +140,8 @@ export default function SurgicalProcedures() {
               <div className="aspect-video overflow-hidden rounded-lg border border-gray-200 shadow-sm">
                 <video
                   controls
-                  autoPlay
+                  preload="metadata"
                   muted
-                  loop
                   playsInline
                   className="w-full h-full object-cover"
                 >
@@ -176,9 +176,10 @@ export default function SurgicalProcedures() {
                   </p>
                   {subsection.image && (
                     <div className="my-4">
-                      <img
+                      <Img
                         src={subsection.image}
                         alt={subsection.title}
+                        sizes="(min-width: 768px) 256px, 192px"
                         className="w-full max-w-sm rounded-lg border border-gray-200 shadow-sm"
                       />
                     </div>
@@ -187,9 +188,10 @@ export default function SurgicalProcedures() {
                     <div className="my-4 flex flex-wrap gap-4">
                       {subsection.images.map((imgSrc, imgIdx) => (
                         <div key={imgIdx} className="flex-1 min-w-[150px] max-w-[200px]">
-                          <img
+                          <Img
                             src={imgSrc}
                             alt={`${subsection.title} step ${imgIdx + 1}`}
+                            sizes="(min-width: 768px) 256px, 192px"
                             className="w-full rounded-lg border border-gray-200 shadow-sm"
                           />
                         </div>
@@ -204,9 +206,10 @@ export default function SurgicalProcedures() {
                       <div className="flex flex-wrap gap-4">
                         {subsection.imageSet.images.map((img, imgIdx) => (
                           <div key={imgIdx} className="flex flex-col items-center flex-1 min-w-[150px] max-w-[200px]">
-                            <img
+                            <Img
                               src={img.src}
                               alt={img.label}
+                              sizes="(min-width: 768px) 256px, 192px"
                               className="w-full rounded-lg border border-gray-200 shadow-sm mb-2"
                             />
                             <span className="text-xs text-gray-600 font-medium">{img.label}</span>
@@ -223,9 +226,10 @@ export default function SurgicalProcedures() {
                 <div className="my-8 flex justify-center gap-4">
                   {active.images.map((imgSrc, imgIdx) => (
                     <div key={imgIdx} className="overflow-hidden rounded-lg border border-gray-200 shadow-sm">
-                      <img
+                      <Img
                         src={imgSrc}
                         alt={`${active.title} illustration ${imgIdx + 1}`}
+                        sizes="(min-width: 768px) 256px, 192px"
                         className="w-auto h-40 md:h-48 object-contain"
                       />
                     </div>
@@ -242,9 +246,10 @@ export default function SurgicalProcedures() {
                   <div className="flex flex-wrap justify-center gap-6">
                     {active.imageSet.images.map((img, imgIdx) => (
                       <div key={imgIdx} className="flex flex-col items-center max-w-[180px]">
-                        <img
+                        <Img
                           src={img.src}
                           alt={img.label}
+                          sizes="(min-width: 768px) 256px, 192px"
                           className="w-full rounded-lg border border-gray-200 shadow-sm mb-2"
                         />
                         <span className="text-sm text-gray-600 font-medium text-center">{img.label}</span>
@@ -267,9 +272,10 @@ export default function SurgicalProcedures() {
           {active.image && (
             <div className="float-right ml-6 mb-4 w-48 md:w-64">
               <div className="overflow-hidden rounded-lg border border-gray-200 shadow-sm">
-                <img
+                <Img
                   src={active.image}
                   alt={active.title}
+                  sizes="(min-width: 768px) 256px, 192px"
                   className="w-full h-auto object-cover"
                 />
               </div>

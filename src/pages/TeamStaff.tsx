@@ -2,6 +2,7 @@ import Reveal from "../components/Reveal";
 import SEO from "../components/SEO";
 import TeamNav from "../components/TeamNav";
 import { seoData } from "../data/seoData";
+import Img from "../components/Img";
 
 const staffMembers: { name: string; role: string; image: string | null; bio?: string[] }[] = [
   {
@@ -60,14 +61,14 @@ export default function TeamStaff() {
               <article key={member.name} className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 border-b border-gray-200 pb-16 last:border-0 last:pb-0">
                 <div className="lg:col-span-5">
                   <h2 className="text-3xl font-display mb-4 text-gray-800">{member.name}</h2>
-                  <p className="text-xs uppercase tracking-[0.2em] leading-relaxed text-gray-500 mb-8">{member.role}</p>
-                <div className="aspect-[3/4] max-w-sm bg-gray-100 overflow-hidden flex items-center justify-center text-gray-400 italic border border-gray-200">
+                  <p className="text-xs uppercase tracking-[0.2em] leading-relaxed text-gray-600 mb-8">{member.role}</p>
+                <div className="aspect-[3/4] max-w-sm bg-gray-100 overflow-hidden flex items-center justify-center text-gray-600 italic border border-gray-200">
                   {member.image ? (
-                    <img
+                    <Img
                       src={member.image}
                       alt={`Portrait of ${member.name}`}
+                      sizes="(min-width: 640px) 384px, 100vw"
                       className="w-full h-full object-cover"
-                      loading="lazy"
                     />
                   ) : (
                     <span>

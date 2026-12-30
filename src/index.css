@@ -52,5 +52,5 @@ body {
 
 @keyframes page-fade { from { opacity: 0; } }
 @keyframes menu-slide { from { transform: translateX(100%); } }
-@keyframes reveal { from { opacity: 0.2; transform: translateY(40px); } }
+@keyframes reveal { from { transform: translateY(40px); } }
 @keyframes scroll-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }

@@ -5,6 +5,7 @@ import Reveal from "../components/Reveal";
 import SEO from "../components/SEO";
 import TeamNav from "../components/TeamNav";
 import { seoData } from "../data/seoData";
+import Img from "../components/Img";
 
 export default function DoctorBio() {
   const { id } = useParams();
@@ -41,18 +42,18 @@ export default function DoctorBio() {
                 {'credentials' in doctor && (
                   <p className="text-sm leading-relaxed text-gray-600 mb-4">{doctor.credentials}</p>
                 )}
-                <p className="text-xs uppercase tracking-[0.3em] text-gray-400 mb-8">{doctor.title}</p>
+                <p className="text-xs uppercase tracking-[0.3em] text-gray-600 mb-8">{doctor.title}</p>
               </Reveal>
               <div className="aspect-[3/4] bg-gray-100 overflow-hidden border border-gray-200">
                 {doctor.image ? (
-                  <img
+                  <Img
                     src={doctor.image}
                     alt={`Portrait of ${doctor.name}`}
+                    sizes="(min-width: 1024px) 380px, 100vw"
                     className="w-full h-full object-cover"
-                    loading="lazy"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-gray-400 italic">
+                  <div className="w-full h-full flex items-center justify-center text-gray-600 italic">
                     [Portrait of {doctor.name}]
                   </div>
                 )}

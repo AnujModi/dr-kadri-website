@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
+import Img from "../components/Img";
 import SEO from "../components/SEO";
+import { practice } from "../data/practice";
 import { seoData } from "../data/seoData";
 
 export default function NotFound() {
@@ -59,9 +61,10 @@ export default function NotFound() {
 
         <div className="relative z-10 max-w-xl">
 
-          <img
+          <Img
             src="/images/logo.jpeg"
-            alt="Carrollton Periodontics & Implant Dentistry"
+            alt=""
+            sizes="120px"
             className="
               h-20
               w-auto
@@ -117,28 +120,18 @@ export default function NotFound() {
             Let&apos;s get you back to a healthy smile.
           </p>
 
-          <Link
-            to="/"
-            className="
-              inline-block
-              px-8
-              py-3
-              text-sm
-              uppercase
-              tracking-[0.25em]
-              border
-              border-white/80
-              transition-colors
-              hover:bg-white
-              hover:text-[#123b45]
-            "
-            style={{
-              fontWeight: 500,
-            }}
-          >
+          <Link to="/" className="inline-block px-8 py-3 text-sm font-medium uppercase tracking-[0.25em] border border-white/80 transition-colors hover:bg-white hover:text-[#123b45]">
             Return Home
           </Link>
 
+          <ul className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3">
+            {[["/surgical-procedures", "Procedures"], ["/patient-info", "Patient information"], ["/our-team", "Our team"], ["/contact", "Contact"]].map(([path, label]) => (
+              <li key={path}><Link to={path} className="inline-block py-1 underline underline-offset-4">{label}</Link></li>
+            ))}
+          </ul>
+          <p className="mt-8">
+            Need help now? Call <a href={practice.phoneHref} className="underline underline-offset-4">{practice.phone}</a>.
+          </p>
         </div>
       </section>
     </>
