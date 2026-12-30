@@ -1,7 +1,10 @@
-import { Link, useLocation } from "react-router-dom";
-import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import Reveal from "../components/Reveal";
+import SEO from "../components/SEO";
+import TeamNav from "../components/TeamNav";
+import { seoData } from "../data/seoData";
 import { doctorData } from "../data/doctorData";
+import Img from "../components/Img";
 
 const doctors = [
   {
@@ -22,45 +25,21 @@ const doctors = [
   }
 ];
 
-const teamNavItems = [
-  { label: "Meet Dr. Thomas-Moses", path: "/our-team/dr-moses" },
-  { label: "Meet Dr. Hazeka Kadri", path: "/our-team/dr-hazeka" },
-  { label: "Meet The Team", path: "/our-team/staff" },
-  { label: "Office Tour", path: "/our-team/office-tour" },
-];
-
 export default function OurTeam() {
-  const location = useLocation();
 
   return (
-    <section className="py-24 px-12 max-w-7xl mx-auto min-h-screen">
-      <div className="flex flex-col md:flex-row gap-20">
+    <section className="py-12 md:py-24 px-6 sm:px-12 max-w-7xl mx-auto min-h-screen">
+      <SEO {...seoData.ourTeam} />
+      <div className="flex flex-col md:flex-row gap-12 md:gap-20">
 
         {/* Sidebar Navigation */}
-        <aside className="md:w-64 shrink-0">
-          <div className="sticky top-32 space-y-2">
-            <h3 className="text-[10px] uppercase tracking-[0.3em] text-gray-500 mb-8">Our Team</h3>
-            {teamNavItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`block w-full text-left py-3 text-sm transition-all border-l-2 pl-4 ${
-                  location.pathname === item.path
-                    ? "border-gray-800 text-gray-800 font-medium"
-                    : "border-gray-200 text-gray-500 hover:border-gray-400 hover:text-gray-700"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-        </aside>
+        <TeamNav />
 
         {/* Main Content - Doctors Grid */}
-        <main className="flex-1">
+        <div className="flex-1">
           <Reveal>
             <div className="mb-16">
-              <h2 className="text-5xl font-display italic mb-4 text-gray-800">Our Doctors</h2>
+              <h1 className="text-5xl font-display italic mb-4 text-gray-800">Our Doctors</h1>
               <p className="text-gray-600 font-light tracking-wide">Clinical excellence through specialized expertise.</p>
             </div>
           </Reveal>
@@ -69,37 +48,34 @@ export default function OurTeam() {
             {doctors.map((doc) => (
               <Link key={doc.slug} to={`/our-team/${doc.slug}`} className="group">
                 <div className="aspect-[4/5] bg-gray-100 overflow-hidden mb-6 border border-gray-200">
-                  <motion.div
-                    whileHover={{ scale: 1.05 }}
-                    transition={{ duration: 0.6, ease: [0.33, 1, 0.68, 1] }}
-                    className="w-full h-full"
-                  >
+                  <div className="w-full h-full transition-transform duration-600 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:scale-105">
                     {doc.image ? (
-                      <img
+                      <Img
+                        zoom={false}
                         src={doc.image}
                         alt={`Portrait of ${doc.name}`}
+                        sizes="(min-width: 1280px) 400px, (min-width: 768px) 35vw, 100vw"
                         className="w-full h-full object-cover"
-                        loading="lazy"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-gray-400 italic">
+                      <div className="w-full h-full flex items-center justify-center text-gray-600 italic">
                         [Image Placeholder]
                       </div>
                     )}
-                  </motion.div>
+                  </div>
                 </div>
                 <Reveal>
-                  <span className="text-xs uppercase tracking-[0.2em] text-gray-500">{doc.role}</span>
-                  <h3 className="text-3xl font-display mt-2 group-hover:italic transition-all text-gray-800">
+                  <span className="text-xs uppercase tracking-[0.2em] text-gray-600">{doc.role}</span>
+                  <h2 className="text-3xl font-display mt-2 group-hover:italic transition-all text-gray-800">
                     {doc.name} —
-                  </h3>
-                  <p className="text-sm text-gray-500 mt-1">{doc.degree}</p>
+                  </h2>
+                  <p className="text-sm text-gray-600 mt-1">{doc.degree}</p>
                   <p className="text-sm text-gray-600 mt-3 leading-relaxed">{doc.intro}</p>
                 </Reveal>
               </Link>
             ))}
           </div>
-        </main>
+        </div>
 
       </div>
     </section>

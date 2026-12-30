@@ -1,0 +1,812 @@
+{
+ "/images/carousel/Moses-031-2000x680.jpeg": {
+  "n": "carousel-moses-031-2000x680-9c82f097",
+  "w": 2000,
+  "h": 680,
+  "s": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "/images/carousel/officeNEW-2000x680.jpeg": {
+  "n": "carousel-officenew-2000x680-932ec2d0",
+  "w": 2000,
+  "h": 680,
+  "s": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "/images/carousel/practice-sign.jpeg": {
+  "n": "carousel-practice-sign-5beeba10",
+  "w": 2000,
+  "h": 680,
+  "s": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "/images/carrollton-doctors.jpg": {
+  "n": "carrollton-doctors-af8be9b7",
+  "w": 1394,
+  "h": 1128,
+  "s": [
+   480,
+   800,
+   1200,
+   1394
+  ]
+ },
+ "/images/cases/case1-after.jpg": {
+  "n": "cases-case1-after-d95571d5",
+  "w": 1402,
+  "h": 790,
+  "s": [
+   480,
+   800,
+   1200,
+   1402
+  ]
+ },
+ "/images/cases/case1-before.jpg": {
+  "n": "cases-case1-before-6b651058",
+  "w": 1404,
+  "h": 794,
+  "s": [
+   480,
+   800,
+   1200,
+   1404
+  ]
+ },
+ "/images/cases/case1-combined.jpg": {
+  "n": "cases-case1-combined-43bc084a",
+  "w": 594,
+  "h": 670,
+  "s": [
+   480,
+   594
+  ]
+ },
+ "/images/cases/case1-detail-1.jpg": {
+  "n": "cases-case1-detail-1-cdc2226e",
+  "w": 1406,
+  "h": 756,
+  "s": [
+   480,
+   800,
+   1200,
+   1406
+  ]
+ },
+ "/images/cases/case1-detail-2.jpg": {
+  "n": "cases-case1-detail-2-5f91bb3b",
+  "w": 946,
+  "h": 516,
+  "s": [
+   480,
+   800,
+   946
+  ]
+ },
+ "/images/logo.jpeg": {
+  "n": "logo-a6f1642e",
+  "w": 1536,
+  "h": 1024,
+  "s": [
+   480,
+   800,
+   1200,
+   1536
+  ]
+ },
+ "/images/non-surgical/NewTom.jpeg": {
+  "n": "non-surgical-newtom-3227ccc6",
+  "w": 223,
+  "h": 300,
+  "s": [
+   223
+  ]
+ },
+ "/images/non-surgical/prophylaxis.jpg": {
+  "n": "non-surgical-prophylaxis-841b39c5",
+  "w": 270,
+  "h": 180,
+  "s": [
+   270
+  ]
+ },
+ "/images/office/Moses-001.jpeg": {
+  "n": "office-moses-001-6cd8ef0d",
+  "w": 960,
+  "h": 768,
+  "s": [
+   480,
+   800,
+   960
+  ]
+ },
+ "/images/office/Moses-004.jpg": {
+  "n": "office-moses-004-1fdc5226",
+  "w": 614,
+  "h": 768,
+  "s": [
+   480,
+   614
+  ]
+ },
+ "/images/office/Moses-010.jpeg": {
+  "n": "office-moses-010-6e209fec",
+  "w": 614,
+  "h": 768,
+  "s": [
+   480,
+   614
+  ]
+ },
+ "/images/office/Moses-012.jpeg": {
+  "n": "office-moses-012-06502dca",
+  "w": 960,
+  "h": 768,
+  "s": [
+   480,
+   800,
+   960
+  ]
+ },
+ "/images/office/Moses-017.jpeg": {
+  "n": "office-moses-017-19f46ff6",
+  "w": 614,
+  "h": 768,
+  "s": [
+   480,
+   614
+  ]
+ },
+ "/images/office/Moses-019.jpeg": {
+  "n": "office-moses-019-5a090c9a",
+  "w": 614,
+  "h": 768,
+  "s": [
+   480,
+   614
+  ]
+ },
+ "/images/office/Moses-020.jpeg": {
+  "n": "office-moses-020-0bada856",
+  "w": 960,
+  "h": 768,
+  "s": [
+   480,
+   800,
+   960
+  ]
+ },
+ "/images/office/Moses-021.jpeg": {
+  "n": "office-moses-021-f0bcca43",
+  "w": 614,
+  "h": 768,
+  "s": [
+   480,
+   614
+  ]
+ },
+ "/images/office/Moses-022.jpeg": {
+  "n": "office-moses-022-c53ea71b",
+  "w": 614,
+  "h": 768,
+  "s": [
+   480,
+   614
+  ]
+ },
+ "/images/office/Moses-023.jpeg": {
+  "n": "office-moses-023-f7412a67",
+  "w": 614,
+  "h": 768,
+  "s": [
+   480,
+   614
+  ]
+ },
+ "/images/office/Moses-024.jpeg": {
+  "n": "office-moses-024-673f7e37",
+  "w": 614,
+  "h": 768,
+  "s": [
+   480,
+   614
+  ]
+ },
+ "/images/office/Moses-025.jpeg": {
+  "n": "office-moses-025-50f69053",
+  "w": 614,
+  "h": 768,
+  "s": [
+   480,
+   614
+  ]
+ },
+ "/images/office/Moses-026.jpg": {
+  "n": "office-moses-026-cd778791",
+  "w": 960,
+  "h": 768,
+  "s": [
+   480,
+   800,
+   960
+  ]
+ },
+ "/images/office/Moses-028.jpeg": {
+  "n": "office-moses-028-2e7d3f3c",
+  "w": 960,
+  "h": 768,
+  "s": [
+   480,
+   800,
+   960
+  ]
+ },
+ "/images/office/Moses-031.jpg": {
+  "n": "office-moses-031-2411d977",
+  "w": 960,
+  "h": 768,
+  "s": [
+   480,
+   800,
+   960
+  ]
+ },
+ "/images/office/Moses-033.jpeg": {
+  "n": "office-moses-033-ffa77c15",
+  "w": 960,
+  "h": 768,
+  "s": [
+   480,
+   800,
+   960
+  ]
+ },
+ "/images/office/Moses-038.jpeg": {
+  "n": "office-moses-038-d2dee4bd",
+  "w": 614,
+  "h": 768,
+  "s": [
+   480,
+   614
+  ]
+ },
+ "/images/office/Moses-041.jpeg": {
+  "n": "office-moses-041-75934f36",
+  "w": 614,
+  "h": 768,
+  "s": [
+   480,
+   614
+  ]
+ },
+ "/images/office/Moses-043.jpeg": {
+  "n": "office-moses-043-7e7b9ef8",
+  "w": 614,
+  "h": 768,
+  "s": [
+   480,
+   614
+  ]
+ },
+ "/images/office/Moses-044.jpeg": {
+  "n": "office-moses-044-977b4a35",
+  "w": 960,
+  "h": 768,
+  "s": [
+   480,
+   800,
+   960
+  ]
+ },
+ "/images/office/Moses-049.jpeg": {
+  "n": "office-moses-049-94026e85",
+  "w": 614,
+  "h": 768,
+  "s": [
+   480,
+   614
+  ]
+ },
+ "/images/patient-info/Financial Policy patio-with-birdbath.jpg": {
+  "n": "patient-info-financial-policy-patio-with-birdbath-bf7ecebe",
+  "w": 800,
+  "h": 1000,
+  "s": [
+   480,
+   800
+  ]
+ },
+ "/images/patient-info/Insurance Lantern.jpg": {
+  "n": "patient-info-insurance-lantern-c206ea55",
+  "w": 800,
+  "h": 1000,
+  "s": [
+   480,
+   800
+  ]
+ },
+ "/images/patient-info/Patient Comfort Operatory.jpg": {
+  "n": "patient-info-patient-comfort-operatory-6f774020",
+  "w": 1000,
+  "h": 800,
+  "s": [
+   480,
+   800,
+   1000
+  ]
+ },
+ "/images/patient-info/Patient Information Porch.jpg": {
+  "n": "patient-info-patient-information-porch-b0eaa133",
+  "w": 800,
+  "h": 1000,
+  "s": [
+   480,
+   800
+  ]
+ },
+ "/images/patient-info/Scheduling Front-desk.jpg": {
+  "n": "patient-info-scheduling-front-desk-500d20b1",
+  "w": 1000,
+  "h": 800,
+  "s": [
+   480,
+   800,
+   1000
+  ]
+ },
+ "/images/periodontal/perio_disease.jpg": {
+  "n": "periodontal-perio-disease-b19883ee",
+  "w": 300,
+  "h": 234,
+  "s": [
+   300
+  ]
+ },
+ "/images/social-share.jpg": {
+  "n": "social-share-d996cb3f",
+  "w": 1200,
+  "h": 630,
+  "s": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "/images/surgical/after graft.jpg": {
+  "n": "surgical-after-graft-d9fc322f",
+  "w": 246,
+  "h": 181,
+  "s": [
+   246
+  ]
+ },
+ "/images/surgical/before graft.jpg": {
+  "n": "surgical-before-graft-dfc71573",
+  "w": 246,
+  "h": 181,
+  "s": [
+   246
+  ]
+ },
+ "/images/surgical/bone grafting sinus augmentation.gif": {
+  "n": "surgical-bone-grafting-sinus-augmentation-6f7e5e06",
+  "w": 221,
+  "h": 146,
+  "s": [
+   221
+  ],
+  "a": 1
+ },
+ "/images/surgical/cosmetic periodontal surgery.gif": {
+  "n": "surgical-cosmetic-periodontal-surgery-df9f3342",
+  "w": 229,
+  "h": 178,
+  "s": [
+   229
+  ],
+  "a": 1
+ },
+ "/images/surgical/crown lengthening.gif": {
+  "n": "surgical-crown-lengthening-df9f3342",
+  "w": 229,
+  "h": 178,
+  "s": [
+   229
+  ],
+  "a": 1
+ },
+ "/images/surgical/dental implants after implant placement.jpg": {
+  "n": "surgical-dental-implants-after-implant-placement-f5d4e059",
+  "w": 400,
+  "h": 282,
+  "s": [
+   400
+  ]
+ },
+ "/images/surgical/dental implants bone grafting for implants grafting material placed 1.jpg": {
+  "n": "surgical-dental-implants-bone-grafting-for-implants-grafting-88b42167",
+  "w": 300,
+  "h": 240,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants bone grafting for implants grafting materials and implants placed 2.jpg": {
+  "n": "surgical-dental-implants-bone-grafting-for-implants-grafting-26b7587a",
+  "w": 450,
+  "h": 360,
+  "s": [
+   450
+  ]
+ },
+ "/images/surgical/dental implants bone grafting for implants implants placed.jpg": {
+  "n": "surgical-dental-implants-bone-grafting-for-implants-implants-89d38e75",
+  "w": 300,
+  "h": 240,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants bone grafting for implants inadequate bone 1.jpg": {
+  "n": "surgical-dental-implants-bone-grafting-for-implants-inadequa-63122137",
+  "w": 300,
+  "h": 240,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants bone grafting for implants inadequate bone 2.jpg": {
+  "n": "surgical-dental-implants-bone-grafting-for-implants-inadequa-7396deb5",
+  "w": 450,
+  "h": 360,
+  "s": [
+   450
+  ]
+ },
+ "/images/surgical/dental implants missing all upper or lower teeth ball attachment after.jpg": {
+  "n": "surgical-dental-implants-missing-all-upper-or-lower-teeth-ba-8ebda5f4",
+  "w": 300,
+  "h": 240,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants missing all upper or lower teeth ball attachment before.jpg": {
+  "n": "surgical-dental-implants-missing-all-upper-or-lower-teeth-ba-f1f45ee0",
+  "w": 300,
+  "h": 240,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants missing all upper or lower teeth ball attachment implant placed.jpg": {
+  "n": "surgical-dental-implants-missing-all-upper-or-lower-teeth-ba-4a58e8fc",
+  "w": 300,
+  "h": 240,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants missing all upper or lower teeth bar attachment denture after.jpg": {
+  "n": "surgical-dental-implants-missing-all-upper-or-lower-teeth-ba-fd84d61b",
+  "w": 300,
+  "h": 240,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants missing all upper or lower teeth bar attachment denture before.jpg": {
+  "n": "surgical-dental-implants-missing-all-upper-or-lower-teeth-ba-be001fbf",
+  "w": 300,
+  "h": 240,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants missing all upper or lower teeth bar attachment denture implant placed.jpg": {
+  "n": "surgical-dental-implants-missing-all-upper-or-lower-teeth-ba-e56501c7",
+  "w": 300,
+  "h": 240,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants missing all upper or lower teeth individual implants after.jpg": {
+  "n": "surgical-dental-implants-missing-all-upper-or-lower-teeth-in-fc44b621",
+  "w": 300,
+  "h": 240,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants missing all upper or lower teeth individual implants before.jpg": {
+  "n": "surgical-dental-implants-missing-all-upper-or-lower-teeth-in-4569ade9",
+  "w": 300,
+  "h": 240,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants missing all upper or lower teeth individual implants implants placed.jpg": {
+  "n": "surgical-dental-implants-missing-all-upper-or-lower-teeth-in-754e4617",
+  "w": 300,
+  "h": 240,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants missing all upper or lower teeth screw retained denture after.jpg": {
+  "n": "surgical-dental-implants-missing-all-upper-or-lower-teeth-sc-38f2f2f5",
+  "w": 300,
+  "h": 240,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants missing all upper or lower teeth screw retained denture before.jpg": {
+  "n": "surgical-dental-implants-missing-all-upper-or-lower-teeth-sc-156d1e75",
+  "w": 300,
+  "h": 240,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants missing all upper or lower teeth screw retained denture implant placed.jpg": {
+  "n": "surgical-dental-implants-missing-all-upper-or-lower-teeth-sc-eb4db59a",
+  "w": 300,
+  "h": 240,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants missing all upper or lower teeth what if  implant retained upper denture.jpg": {
+  "n": "surgical-dental-implants-missing-all-upper-or-lower-teeth-wh-c9496249",
+  "w": 300,
+  "h": 240,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants missing all upper or lower teeth what if individual upper implants.jpg": {
+  "n": "surgical-dental-implants-missing-all-upper-or-lower-teeth-wh-cf9ba1c9",
+  "w": 300,
+  "h": 240,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants overview of implant placement the surgical procedure healed bone.jpg": {
+  "n": "surgical-dental-implants-overview-of-implant-placement-the-s-e43e6558",
+  "w": 300,
+  "h": 173,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants overview of implant placement the surgical procedure healing.jpg": {
+  "n": "surgical-dental-implants-overview-of-implant-placement-the-s-91208182",
+  "w": 300,
+  "h": 173,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants overview of implant placement the surgical procedure implant placed.jpg": {
+  "n": "surgical-dental-implants-overview-of-implant-placement-the-s-4cd40ebe",
+  "w": 300,
+  "h": 173,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants overview of implant placement the surgical procedure implant restored.jpg": {
+  "n": "surgical-dental-implants-overview-of-implant-placement-the-s-a0628d6e",
+  "w": 300,
+  "h": 173,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants overview of implant placement the surgical procedure normal.jpg": {
+  "n": "surgical-dental-implants-overview-of-implant-placement-the-s-5903e473",
+  "w": 300,
+  "h": 173,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants overview of implant placement the surgical procedure tooth loss.jpg": {
+  "n": "surgical-dental-implants-overview-of-implant-placement-the-s-cf9ef8f2",
+  "w": 300,
+  "h": 173,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants replace missing teeth dental implants.jpg": {
+  "n": "surgical-dental-implants-replace-missing-teeth-dental-implan-e6a3a722",
+  "w": 300,
+  "h": 239,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants replace missing teeth denture.jpg": {
+  "n": "surgical-dental-implants-replace-missing-teeth-denture-00642f55",
+  "w": 300,
+  "h": 239,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants replace missing teeth fixed bridge.jpg": {
+  "n": "surgical-dental-implants-replace-missing-teeth-fixed-bridge-243359ec",
+  "w": 300,
+  "h": 239,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants replace missing teeth flipper.jpg": {
+  "n": "surgical-dental-implants-replace-missing-teeth-flipper-0a5ead7d",
+  "w": 300,
+  "h": 239,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental implants replace missing teeth metal partial.jpg": {
+  "n": "surgical-dental-implants-replace-missing-teeth-metal-partial-bc334eff",
+  "w": 300,
+  "h": 239,
+  "s": [
+   300
+  ]
+ },
+ "/images/surgical/dental-implants-launch-button.jpg": {
+  "n": "surgical-dental-implants-launch-button-0cfe8fdd",
+  "w": 276,
+  "h": 195,
+  "s": [
+   276
+  ]
+ },
+ "/images/team/abp-logo.png": {
+  "n": "team-abp-logo-7ca6ab1b",
+  "w": 325,
+  "h": 54,
+  "s": [
+   325
+  ]
+ },
+ "/images/team/ao-logo.png": {
+  "n": "team-ao-logo-0e305988",
+  "w": 346,
+  "h": 226,
+  "s": [
+   346
+  ]
+ },
+ "/images/team/candace.jpeg": {
+  "n": "team-candace-24a0e7ca",
+  "w": 1254,
+  "h": 1254,
+  "s": [
+   480,
+   800,
+   1200,
+   1254
+  ]
+ },
+ "/images/team/dr hazeka kadri.jpg": {
+  "n": "team-dr-hazeka-kadri-3229b9f0",
+  "w": 1600,
+  "h": 2404,
+  "s": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "/images/team/dr hazeka kadri1.jpg": {
+  "n": "team-dr-hazeka-kadri1-f911e496",
+  "w": 3000,
+  "h": 4000,
+  "s": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "/images/team/dr-thomas-moses.jpeg": {
+  "n": "team-dr-thomas-moses-f4d7cc05",
+  "w": 1600,
+  "h": 1600,
+  "s": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "/images/team/dtm-logo.png": {
+  "n": "team-dtm-logo-ca424fc9",
+  "w": 921,
+  "h": 300,
+  "s": [
+   480,
+   800,
+   921
+  ]
+ },
+ "/images/team/DTM-photo.jpeg": {
+  "n": "team-dtm-photo-5061db30",
+  "w": 246,
+  "h": 300,
+  "s": [
+   246
+  ]
+ },
+ "/images/team/holly.jpeg": {
+  "n": "team-holly-facfd1e4",
+  "w": 494,
+  "h": 581,
+  "s": [
+   480,
+   494
+  ]
+ },
+ "/images/team/jenny-hygienist.jpeg": {
+  "n": "team-jenny-hygienist-a483aba2",
+  "w": 458,
+  "h": 640,
+  "s": [
+   458
+  ]
+ },
+ "/images/team/katelyn.jpeg": {
+  "n": "team-katelyn-29c4142f",
+  "w": 1212,
+  "h": 1600,
+  "s": [
+   480,
+   800,
+   1200,
+   1212
+  ]
+ },
+ "/images/team/tammy.jpg": {
+  "n": "team-tammy-0b9a119b",
+  "w": 820,
+  "h": 820,
+  "s": [
+   480,
+   800,
+   820
+  ]
+ },
+ "/images/team/tmj-health-georgia.png": {
+  "n": "team-tmj-health-georgia-7e282041",
+  "w": 880,
+  "h": 567,
+  "s": [
+   480,
+   800,
+   880
+  ]
+ }
+}

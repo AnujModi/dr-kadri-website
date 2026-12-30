@@ -11,6 +11,10 @@ test('both About profiles load, have equal portraits, and adapt to the viewport'
     await expect(profile.getByRole('heading', { name: doctor.name, exact: true })).toBeVisible();
     await expect.poll(() => profile.getByRole('img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
   }
+  // Measure once both portraits have finished rising into place.
+  if (!isMobile) {
+    await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished)));
+  }
   const first = await profiles.nth(0).getByRole('img').boundingBox();
   const second = await profiles.nth(1).getByRole('img').boundingBox();
   expect(first).not.toBeNull();

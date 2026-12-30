@@ -1,19 +1,17 @@
-import { motion, useScroll, useSpring } from "framer-motion";
+import { useEffect, useRef } from "react";
 
 export default function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
+  const bar = useRef<HTMLDivElement>(null);
 
-  // This turns the raw scroll number into a smooth "bouncy" spring
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001
-  });
+  useEffect(() => {
+    const update = () => {
+      const page = document.documentElement;
+      const distance = page.scrollHeight - window.innerHeight;
+      bar.current!.style.transform = `scaleX(${distance > 0 ? Math.min(window.scrollY / distance, 1) : 0})`;
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
-  return (
-    <motion.div
-      style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 h-1 bg-black origin-left z-[60]"
-    />
-  );
+  return <div ref={bar} aria-hidden="true" style={{ transform: "scaleX(0)" }} className="fixed top-0 left-0 right-0 h-1 bg-black origin-left z-[60] transition-transform duration-300 ease-out" />;
 }

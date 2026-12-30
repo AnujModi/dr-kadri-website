@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Phones whose visible area is short, such as Safari with its toolbars showing */
+@custom-variant short-phone (@media (max-width: 639px) and (max-height: 720px));
+
 @theme {
   --font-display: var(--font-sans);
   --font-body: var(--font-sans);
@@ -27,3 +30,53 @@ body {
     color: #1a1a1a;
   }
 }
+
+/* Motion lives in CSS so pages stay readable before (or without) JavaScript. */
+.reveal { overflow: clip; overflow-clip-margin: 8px; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .page-fade, .section-slide { animation: fade-in 0.3s ease-out; }
+  .menu-slide { animation: menu-in 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  .menu-slide[data-closing] { transform: translateX(100%); transition: transform 0.3s ease-in; }
+}
+
+/* Photos zoom slightly under the mouse. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .photo-zoom { transition: scale 0.6s cubic-bezier(0.33, 1, 0.68, 1); }
+  .photo-zoom:hover { scale: 1.05; }
+}
+
+/* Phones: a light lift while scrolling. */
+@media screen and (prefers-reduced-motion: no-preference) and (max-width: 767.98px) {
+  @supports (animation-timeline: view()) {
+    .reveal { overflow: visible; }
+    .reveal > div {
+      animation: lift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+/* Larger screens: the full wave. The 768px width is repeated in usePageExit.ts. */
+@media screen and (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  main[data-leaving="page"] > * { opacity: 0; transition: opacity 0.3s ease-out; }
+  main[data-leaving="section"] .section-content { opacity: 0; transform: translateX(-10px); transition: opacity 0.3s ease-out, transform 0.3s ease-out; }
+  .section-slide { animation-name: section-in; }
+
+  .reveal > div { animation: rise 0.5s 0.25s cubic-bezier(0.25, 0.1, 0.25, 1) both; }
+  .reveal[data-waiting] > div { animation: none; opacity: 0; }
+
+  /* Hero photos: the old one fades out, then the next fades in while slowly zooming and drifting. */
+  .hero-out { animation: fade-out 1s both; }
+  .hero-in { animation: fade-in 1s 1s both; }
+  .hero-zoom { animation: hero-zoom 8s 1s linear both; animation-play-state: var(--play); transform-origin: var(--from); }
+}
+
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes section-in { from { opacity: 0; transform: translateX(10px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(75px); } }
+@keyframes lift { from { transform: translateY(40px); } }
+@keyframes menu-in { from { transform: translateX(100%); } }
+@keyframes hero-zoom { to { transform: translateX(var(--drift)) scale(var(--zoom)); } }
