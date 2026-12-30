@@ -53,8 +53,8 @@ export default defineConfig(({ isSsrBuild }) => ({
           }
         },
         // Optimize chunk file names for caching
-        chunkFileNames: 'assets/js/[name]-[hash].js',
-        entryFileNames: 'assets/js/[name]-[hash].js',
+        chunkFileNames: 'assets/scripts/[name]-[hash].js',
+        entryFileNames: 'assets/scripts/[name]-[hash].js',
       },
     },
   },
