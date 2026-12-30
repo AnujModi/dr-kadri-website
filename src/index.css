@@ -65,14 +65,15 @@ body {
   .reveal[data-waiting] > div { animation: none; opacity: 0; }
 
   /* Hero photos: the old one fades out, then the next fades in while slowly zooming and drifting. */
-  .hero-out { animation: fade-in 1s reverse both; }
+  .hero-out { animation: fade-out 1s both; }
   .hero-in { animation: fade-in 1s 1s both; }
-  .hero-zoom { animation: hero-zoom 8s 1s linear both; animation-play-state: var(--play); }
+  .hero-zoom { animation: hero-zoom 8s 1s linear both; animation-play-state: var(--play); transform-origin: var(--from); }
 }
 
 @keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
 @keyframes section-in { from { opacity: 0; transform: translateX(10px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(75px); } }
 @keyframes lift { from { transform: translateY(40px); } }
 @keyframes menu-in { from { transform: translateX(100%); } }
-@keyframes hero-zoom { to { transform: translateX(var(--drift)) scale(1.1); } }
+@keyframes hero-zoom { to { transform: translateX(var(--drift)) scale(var(--zoom)); } }

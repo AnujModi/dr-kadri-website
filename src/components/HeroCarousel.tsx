@@ -23,11 +23,15 @@ function useMediaQuery(query: string) {
   );
 }
 
-function Slide({ index, className = "", paused = false }: { index: number; className?: string; paused?: boolean }) {
+function Slide({ index, className, paused, hidden }: { index: number; className: string; paused: boolean; hidden: boolean }) {
   const { src, alt } = slides[index];
-  const motion = { "--drift": index % 2 ? "20px" : "-20px", "--play": paused ? "paused" : "running" } as CSSProperties;
+  // The first photo has logos along its top edge, so it zooms less and from the top.
+  const zoom = index === 0
+    ? { "--drift": "0px", "--zoom": 1.06, "--from": "top" }
+    : { "--drift": index % 2 ? "20px" : "-20px", "--zoom": 1.1, "--from": "center" };
+  const motion = { ...zoom, "--play": paused ? "paused" : "running" } as CSSProperties;
   return (
-    <div className={`absolute inset-0 ${className}`} style={motion}>
+    <div aria-hidden={hidden || undefined} className={`absolute inset-0 ${className}`} style={motion}>
       {index === 0 && (
         <div aria-hidden="true" className="absolute inset-0 hidden md:block pointer-events-none">
           <Img zoom={false} src={heroImage} alt="" sizes="480px" className="w-full h-full object-cover scale-110 blur-2xl brightness-50" />
@@ -38,7 +42,7 @@ function Slide({ index, className = "", paused = false }: { index: number; class
         src={src}
         alt={alt}
         sizes={index === 0 ? heroSizes : "110vw"}
-        className={`relative w-full h-full ${index === 0 ? "object-contain" : "object-cover"} ${index === 0 ? "" : "hero-zoom"}`}
+        className={`relative w-full h-full ${index === 0 ? "object-contain" : "object-cover"} hero-zoom`}
         priority
       />
       {index !== 0 && <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />}
@@ -67,10 +71,13 @@ export default function HeroCarousel() {
 
   return (
     <div role="group" aria-label="Practice photos" className="relative w-full aspect-[1394/1128] md:aspect-auto md:h-[600px] bg-slate-900 overflow-hidden">
-      {wide && previous !== undefined && (
-        <div key={`out-${previous}`} aria-hidden="true"><Slide index={previous} className="hero-out" /></div>
-      )}
-      <Slide key={current} index={current} className={wide && previous !== undefined ? "hero-in" : ""} paused={paused} />
+      {/* Keyed by photo, so the one fading out keeps its zoom instead of starting over. */}
+      {slides.map((slide, position) => {
+        const leaving = wide && position === previous && position !== current;
+        if (position !== current && !leaving) return null;
+        const animation = leaving ? "hero-out" : wide && previous !== undefined ? "hero-in" : "";
+        return <Slide key={slide.src} index={position} className={animation} paused={paused} hidden={leaving} />;
+      })}
 
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 hidden md:flex items-center rounded-full bg-black/60 px-2">
         {!reducedMotion && (

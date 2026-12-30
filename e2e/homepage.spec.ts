@@ -76,6 +76,15 @@ test('Given the slideshow, when the next photo shows, then it fades in and slowl
   await expect.poll(width, { timeout: 5000 }).toBeGreaterThan(start + 5);
 });
 
+test('Given the homepage, when it opens on a computer, then the doctors photo slowly zooms', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Phones show a still photo');
+  await page.goto('/');
+  const photo = page.getByRole('img', { name: /outside the Carrollton Periodontics office/ });
+  const start = (await photo.boundingBox())!;
+  await expect.poll(async () => (await photo.boundingBox())!.width, { timeout: 5000 }).toBeGreaterThan(start.width + 10);
+  expect(Math.abs((await photo.boundingBox())!.y - start.y)).toBeLessThan(1);
+});
+
 test('Given a slideshow dot, when it is clicked, then that photo keeps zooming', async ({ page, isMobile }) => {
   test.skip(isMobile, 'Phones show one photo');
   await page.goto('/');
