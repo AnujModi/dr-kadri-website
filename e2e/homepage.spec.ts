@@ -1,6 +1,10 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { expectVideoPlaying } from './helpers/presentation';
 import { publicRoutes } from './routes';
+
+// Linux test machines fall back to a font much wider than those on real phones.
+// Arial (or its same-width Linux twin) is close to the iPhone and Android fonts.
+const setPhoneLikeFont = (page: Page) => page.addStyleTag({ content: ':root { --font-sans: Arial, sans-serif !important; }' });
 
 test('Given a homepage visit, when it loads, then no console errors or layout overflow occur', async ({ page }) => {
   const errors: string[] = [];
@@ -46,6 +50,27 @@ test('Given any page, when the footer is reached, then it links to Instagram and
   await expect(footer.getByRole('link', { name: /@carrolltonperio/ })).toHaveAttribute('href', 'https://www.instagram.com/carrolltonperio/');
   await expect(footer.getByText(/Monday & Wednesday: 8:00 am – 5:00 pm/)).toBeVisible();
   await expect(footer.getByText(/Tuesday & Thursday: 8:00 am – 3:00 pm/)).toBeVisible();
+});
+
+test('Given common screen widths, when the hours are shown, then each day stays on one line inside the page', async ({ page }) => {
+  for (const path of ['/', '/contact']) {
+    await page.goto(path);
+    await setPhoneLikeFont(page);
+    for (const width of [360, 375, 640, 768, 1024, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const cells = await page.locator('main dl :is(dt, dd)').evaluateAll(items => items.map(item => {
+        const range = document.createRange();
+        range.selectNodeContents(item);
+        const box = range.getBoundingClientRect();
+        return { lines: Math.round(box.height / parseFloat(getComputedStyle(item).lineHeight)), right: box.right };
+      }));
+      expect(cells).toHaveLength(8);
+      for (const cell of cells) {
+        expect(cell.lines, `${path} at ${width}px`).toBe(1);
+        expect(cell.right, `${path} at ${width}px`).toBeLessThanOrEqual(width);
+      }
+    }
+  }
 });
 
 test('Given an open mobile menu, when Escape is pressed, then it closes', async ({ page, isMobile }) => {
@@ -180,6 +205,7 @@ for (const [width, height] of [[390, 844], [390, 664], [360, 640]]) {
     test.skip(!isMobile, 'Phones only');
     await page.setViewportSize({ width, height });
     await page.goto('/');
+    await setPhoneLikeFont(page);
     const bar = (await page.getByRole('group', { name: 'Quick contact' }).boundingBox())!;
     for (const item of [page.locator('h1'), page.locator('main').getByRole('link', { name: 'Request Appointment', exact: true }).first()]) {
       const box = (await item.boundingBox())!;
