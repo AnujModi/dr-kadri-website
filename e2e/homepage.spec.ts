@@ -48,6 +48,26 @@ test('Given any page, when the footer is reached, then it links to Instagram and
   await expect(footer.getByText(/Tuesday & Thursday: 8:00 am – 3:00 pm/)).toBeVisible();
 });
 
+test('Given common screen widths, when the hours are shown, then each day stays on one line inside the page', async ({ page }) => {
+  for (const path of ['/', '/contact']) {
+    await page.goto(path);
+    for (const width of [360, 375, 640, 768, 1024, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const cells = await page.locator('main dl :is(dt, dd)').evaluateAll(items => items.map(item => {
+        const range = document.createRange();
+        range.selectNodeContents(item);
+        const box = range.getBoundingClientRect();
+        return { lines: Math.round(box.height / parseFloat(getComputedStyle(item).lineHeight)), right: box.right };
+      }));
+      expect(cells).toHaveLength(8);
+      for (const cell of cells) {
+        expect(cell.lines, `${path} at ${width}px`).toBe(1);
+        expect(cell.right, `${path} at ${width}px`).toBeLessThanOrEqual(width);
+      }
+    }
+  }
+});
+
 test('Given an open mobile menu, when Escape is pressed, then it closes', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'The menu button is for small screens');
   await page.goto('/');

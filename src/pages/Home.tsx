@@ -132,7 +132,7 @@ export default function Home() {
             <AppointmentForm />
           </div>
           <div className="space-y-8">
-            <div className="grid sm:grid-cols-2 gap-8">
+            <div className="flex flex-wrap justify-between gap-8">
               <div>
                 <h3 className="mb-3 font-medium text-gray-800">Our office</h3>
                 <address className="not-italic text-gray-700 leading-relaxed">
