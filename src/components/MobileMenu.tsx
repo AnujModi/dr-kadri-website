@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { practice } from "../data/practice";
 
@@ -21,6 +21,16 @@ const links = [
 export default function MobileMenu({ onClose }: MobileMenuProps) {
   const dialog = useRef<HTMLDialogElement>(null);
 
+  const [closing, setClosing] = useState(false);
+
+  // Slide out before the menu is removed.
+  useEffect(() => {
+    if (!closing) return;
+    const timer = setTimeout(onClose, 300);
+    return () => clearTimeout(timer);
+  }, [closing, onClose]);
+  const close = () => setClosing(true);
+
   // A native modal keeps keyboard focus inside the menu and closes on Escape.
   useEffect(() => {
     const menu = dialog.current!;
@@ -32,16 +42,17 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
     <dialog
       ref={dialog}
       aria-label="Navigation menu"
-      onCancel={onClose}
+      onCancel={(event) => { event.preventDefault(); close(); }}
+      data-closing={closing || undefined}
       className="menu-slide fixed inset-0 m-0 w-full h-full max-w-none max-h-none bg-white text-gray-900 overflow-y-auto"
     >
       <div className="min-h-full flex flex-col p-6 sm:p-8">
         <div className="flex justify-end">
-          <button type="button" onClick={onClose} className="min-h-11 text-sm uppercase tracking-widest font-medium">CLOSE —</button>
+          <button type="button" onClick={close} className="min-h-11 text-sm uppercase tracking-widest font-medium">CLOSE —</button>
         </div>
         <nav aria-label="Main" className="flex flex-col gap-5 my-8">
           {links.map(([path, label]) => (
-            <Link key={path} to={path} onClick={onClose} className="text-3xl sm:text-4xl font-display italic hover:pl-4 transition-all">{label}</Link>
+            <Link key={path} to={path} onClick={close} className="text-3xl sm:text-4xl font-display italic hover:pl-4 transition-all">{label}</Link>
           ))}
         </nav>
         <div className="mt-auto border-t border-gray-100 pt-8 space-y-2">

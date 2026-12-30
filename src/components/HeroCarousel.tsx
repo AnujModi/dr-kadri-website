@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore, type CSSProperties } from "react";
 import Img from "./Img";
 
 export const heroImage = "/images/carrollton-doctors.jpg";
@@ -23,10 +23,32 @@ function useMediaQuery(query: string) {
   );
 }
 
+function Slide({ index, className = "", paused = false }: { index: number; className?: string; paused?: boolean }) {
+  const { src, alt } = slides[index];
+  const motion = { "--drift": index % 2 ? "20px" : "-20px", "--play": paused ? "paused" : "running" } as CSSProperties;
+  return (
+    <div className={`absolute inset-0 ${className}`} style={motion}>
+      {index === 0 && (
+        <div aria-hidden="true" className="absolute inset-0 hidden md:block pointer-events-none">
+          <Img src={heroImage} alt="" sizes="480px" className="w-full h-full object-cover scale-110 blur-2xl brightness-50" />
+        </div>
+      )}
+      <Img
+        src={src}
+        alt={alt}
+        sizes={index === 0 ? heroSizes : "110vw"}
+        className={`relative w-full h-full ${index === 0 ? "object-contain" : "object-cover"} ${index === 0 ? "" : "hero-zoom"}`}
+        priority
+      />
+      {index !== 0 && <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />}
+    </div>
+  );
+}
+
 /** Phones show one photo. Larger screens get a slideshow that visitors can pause. */
 export default function HeroCarousel() {
   const [index, setIndex] = useState(0);
-  const [moved, setMoved] = useState(false);
+  const [previous, setPrevious] = useState<number>();
   const [paused, setPaused] = useState(false);
   const wide = useMediaQuery("(min-width: 768px)");
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
@@ -36,28 +58,18 @@ export default function HeroCarousel() {
   useEffect(() => {
     if (!playing) return;
     const timer = setInterval(() => {
-      setMoved(true);
-      setIndex((previous) => (previous + 1) % slides.length);
+      setPrevious(index);
+      setIndex((index + 1) % slides.length);
     }, 6000);
     return () => clearInterval(timer);
-  }, [playing]);
+  }, [playing, index]);
 
   return (
     <div role="group" aria-label="Practice photos" className="relative w-full aspect-[1394/1128] md:aspect-auto md:h-[600px] bg-slate-900 overflow-hidden">
-      <div key={current} className={`absolute inset-0 ${moved ? "page-fade" : ""}`}>
-        {current === 0 && (
-          <div aria-hidden="true" className="absolute inset-0 hidden md:block pointer-events-none">
-            <Img src={heroImage} alt="" sizes="480px" className="w-full h-full object-cover scale-110 blur-2xl brightness-50" />
-          </div>
-        )}
-        <Img
-          src={slides[current].src}
-          alt={slides[current].alt}
-          sizes={current === 0 ? heroSizes : "100vw"}
-          className={`relative w-full h-full ${current === 0 ? "object-contain" : "object-cover"}`}
-          priority
-        />
-      </div>
+      {wide && previous !== undefined && (
+        <div key={`out-${previous}`} aria-hidden="true"><Slide index={previous} className="hero-out" /></div>
+      )}
+      <Slide key={current} index={current} className={wide && previous !== undefined ? "hero-in" : ""} paused={paused} />
 
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 hidden md:flex items-center rounded-full bg-black/60 px-2">
         {!reducedMotion && (
@@ -69,7 +81,7 @@ export default function HeroCarousel() {
           </button>
         )}
         {slides.map((slide, position) => (
-          <button key={slide.src} type="button" onClick={() => { setMoved(true); setIndex(position); setPaused(true); }}
+          <button key={slide.src} type="button" onClick={() => { if (position !== index) setPrevious(index); setIndex(position); setPaused(true); }}
             aria-label={`Show photo ${position + 1} of ${slides.length}`} aria-current={current === position}
             className="grid size-7 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-white">
             <span className={`h-2 rounded-full transition-all ${current === position ? "w-6 bg-white" : "w-2 bg-white/60"}`} />

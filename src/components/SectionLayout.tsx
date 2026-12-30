@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import Enter from './Enter';
 import { sectionPath } from '../data/sections';
 
 export interface NavItem { id: string; title: string; parent?: string; isParent?: boolean }
@@ -59,7 +60,7 @@ export default function SectionLayout({ heading, subheading, base, items, active
             </ul>
           </nav>
         </aside>
-        <div className="flex-1 max-w-2xl min-w-0 space-y-8">{children}</div>
+        <Enter key={active.id} animation="section-slide" className="section-content flex-1 max-w-2xl min-w-0 space-y-8">{children}</Enter>
       </div>
     </section>
   );

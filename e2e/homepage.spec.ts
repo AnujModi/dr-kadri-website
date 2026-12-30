@@ -65,6 +65,39 @@ test('Given client navigation, when a procedure opens, then its title and canoni
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://carrolltonperio.com/surgical-procedures/crown-lengthening');
 });
 
+test('Given the slideshow, when the next photo shows, then it fades in and slowly zooms', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Phones show one photo');
+  await page.goto('/');
+  const photo = page.getByRole('img', { name: /Reception room/ });
+  await expect(photo).toBeVisible({ timeout: 8000 });
+  const width = async () => (await photo.boundingBox())!.width;
+  const start = await width();
+  await expect.poll(width, { timeout: 5000 }).toBeGreaterThan(start + 5);
+});
+
+test('Given content below the screen, when it is scrolled to, then it rises into place', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Phones use a lighter effect');
+  await page.goto('/');
+  const text = page.getByRole('heading', { name: 'What patients say' }).locator('..');
+  await expect(text).toHaveCSS('opacity', '0');
+  await text.scrollIntoViewIfNeeded();
+  await expect(text).toHaveCSS('opacity', '1');
+});
+
+test('Given a section, when another topic is chosen, then the sidebar stays while the topic changes', async ({ page }) => {
+  await page.goto('/surgical-procedures');
+  await page.locator('aside').evaluate(element => { element.dataset.same = 'yes'; });
+  await page.locator('aside').getByRole('link', { name: 'Crown Lengthening', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Crown Lengthening' })).toBeVisible();
+  await expect(page.locator('aside')).toHaveAttribute('data-same', 'yes');
+});
+
+test('Given reduced motion, when the page opens, then nothing waits to animate', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'What patients say' }).locator('..')).toHaveCSS('opacity', '1');
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   for (const route of [...publicRoutes, '/surgical-procedures/dental-implants']) {

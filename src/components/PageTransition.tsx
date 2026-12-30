@@ -1,13 +1,13 @@
 import { useLayoutEffect, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
+import Enter from "./Enter";
 
 const isBrowser = typeof window !== "undefined";
-const landingPath = isBrowser ? window.location.pathname : "";
 // React warns about layout effects while prerendering, where they never run.
 const useBrowserLayoutEffect = isBrowser ? useLayoutEffect : () => {};
 
 export default function PageTransition({ children }: { children: ReactNode }) {
-  const { key, hash, pathname } = useLocation();
+  const { key, hash } = useLocation();
 
   // Reset after the destination mounts, including lazy-loaded pages.
   useBrowserLayoutEffect(() => {
@@ -18,6 +18,5 @@ export default function PageTransition({ children }: { children: ReactNode }) {
     }
   }, [key, hash]);
 
-  // The landing page must paint immediately, so only later pages fade in.
-  return <div className={isBrowser && pathname !== landingPath ? "page-fade" : undefined}>{children}</div>;
+  return <Enter animation="page-fade">{children}</Enter>;
 }

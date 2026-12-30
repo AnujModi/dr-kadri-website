@@ -48,7 +48,7 @@ export default function OurTeam() {
             {doctors.map((doc) => (
               <Link key={doc.slug} to={`/our-team/${doc.slug}`} className="group">
                 <div className="aspect-[4/5] bg-gray-100 overflow-hidden mb-6 border border-gray-200">
-                  <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
+                  <div className="w-full h-full transition-transform duration-600 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:scale-105">
                     {doc.image ? (
                       <Img
                         src={doc.image}

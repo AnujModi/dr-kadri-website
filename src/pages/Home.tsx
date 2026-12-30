@@ -41,18 +41,18 @@ export default function Home() {
 
       <section className="max-w-7xl mx-auto px-6 sm:px-12 py-12 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8 lg:gap-16">
-          <h1 className="text-gray-800">
+          <Reveal><h1 className="text-gray-800">
             <span className="block mb-5 text-lg sm:text-xl leading-snug text-gray-600">Periodontist &amp; Dental Implants in Carrollton, GA</span>
             <span className="block text-5xl sm:text-6xl lg:text-7xl leading-[1.1]">Clinical <br /> <span className="italic">Excellence.</span></span>
-          </h1>
+          </h1></Reveal>
           <div className="space-y-8">
-            <p className="text-lg text-gray-600 max-w-md font-light leading-relaxed">
+            <Reveal><p className="text-lg text-gray-600 max-w-md font-light leading-relaxed">
               Providing specialized periodontal care with a focus on patient-centered results. A referral is not required.
-            </p>
-            <div className="flex flex-col sm:flex-row flex-wrap gap-4">
+            </p></Reveal>
+            <Reveal width="100%"><div className="flex flex-col sm:flex-row flex-wrap gap-4">
               <Link to="/contact#appointment" className={primaryButton}>Request Appointment</Link>
               <a href={practice.phoneHref} className={secondaryButton}>Call {practice.phone}</a>
-            </div>
+            </div></Reveal>
           </div>
         </div>
       </section>
@@ -61,10 +61,12 @@ export default function Home() {
         <div className={wrap}>
           <Reveal><h2 id="services" className={heading}>How we can help</h2></Reveal>
           <ul className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12">
-            {services.map(({ title, path, text }) => (
+            {services.map(({ title, path, text }, i) => (
               <li key={path} className="border-t border-gray-300 py-8">
+                <Reveal width="100%" delay={(i % 3) * 0.1}>
                 <h3 className="text-xl font-medium"><Link to={path} className={textLink}>{title}</Link></h3>
                 <p className="mt-2 text-gray-600 leading-relaxed">{text}</p>
+                </Reveal>
               </li>
             ))}
           </ul>
@@ -79,8 +81,8 @@ export default function Home() {
         <div className={wrap}>
           <Reveal><h2 id="doctors" className={heading}>Meet your periodontists</h2></Reveal>
           <div className="mt-10 grid md:grid-cols-2 gap-12 lg:gap-16">
-            {doctors.map(({ id, name, doctor, text }) => (
-              <article key={id} className="grid grid-cols-[7rem_1fr] sm:grid-cols-[11rem_1fr] gap-6 sm:gap-8 items-start">
+            {doctors.map(({ id, name, doctor, text }, i) => (
+              <Reveal key={id} width="100%" delay={i * 0.1}><article className="grid grid-cols-[7rem_1fr] sm:grid-cols-[11rem_1fr] gap-6 sm:gap-8 items-start">
                 <div className="aspect-[4/5] overflow-hidden bg-gray-100">
                   <Img src={doctor.image} alt={`Portrait of ${name}`} sizes="(min-width: 640px) 176px, 112px" className="w-full h-full object-cover object-top" />
                 </div>
@@ -89,7 +91,7 @@ export default function Home() {
                   <p className="mt-3 text-gray-600 leading-relaxed">{text}</p>
                   <Link to={`/our-team/${id}`} className={`mt-3 ${textLink}`}>About {name}</Link>
                 </div>
-              </article>
+              </article></Reveal>
             ))}
           </div>
         </div>
@@ -98,11 +100,11 @@ export default function Home() {
       <section aria-labelledby="reviews" className={wrap}>
         <Reveal><h2 id="reviews" className={heading}>What patients say</h2></Reveal>
         <div className="mt-10 grid lg:grid-cols-3 gap-10">
-          {testimonials.map(({ quote, author }) => (
-            <figure key={author} className="border-l-2 border-gray-300 pl-6">
+          {testimonials.map(({ quote, author }, i) => (
+            <Reveal key={author} width="100%" delay={i * 0.1}><figure className="border-l-2 border-gray-300 pl-6">
               <blockquote className="text-lg text-gray-700 leading-relaxed">“{quote}”</blockquote>
               <figcaption className="mt-4 text-sm text-gray-600">{author}</figcaption>
-            </figure>
+            </figure></Reveal>
           ))}
         </div>
         <p className="mt-8 text-sm text-gray-600">Testimonials provided by the practice.</p>
@@ -117,7 +119,7 @@ export default function Home() {
       <section aria-labelledby="questions" className="border-t border-gray-200">
         <div className={`${wrap} grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16`}>
           <div>
-            <h2 id="questions" className={heading}>Before your first visit</h2>
+            <Reveal><h2 id="questions" className={heading}>Before your first visit</h2></Reveal>
             <Link to="/patient-info/frequently-asked-questions" className={`mt-6 ${textLink}`}>All questions and answers</Link>
           </div>
           <FaqList items={faqPreview} preview />
@@ -127,7 +129,7 @@ export default function Home() {
       <section aria-labelledby="visit" className="bg-cream-dark">
         <div className={`${wrap} grid lg:grid-cols-2 gap-12 lg:gap-16`}>
           <div>
-            <h2 id="visit" className={heading}>Request an appointment</h2>
+            <Reveal><h2 id="visit" className={heading}>Request an appointment</h2></Reveal>
             <p className="mt-6 mb-8 text-gray-600 leading-relaxed">Tell us how to reach you and we will call to arrange a time.</p>
             <AppointmentForm />
           </div>

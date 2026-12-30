@@ -7,7 +7,7 @@ export async function openImplantPresentation(page: Page) {
   const dialog = page.getByRole('dialog');
   // Prerendered buttons are visible a moment before their script is ready.
   await expect(async () => {
-    await trigger.click({ timeout: 1000 });
+    if (!(await dialog.isVisible())) await trigger.click({ timeout: 1000 });
     await expect(dialog).toBeVisible({ timeout: 500 });
   }).toPass();
   return { trigger, dialog, video: dialog.locator('video') };

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Enter from "../components/Enter";
 import Reveal from "../components/Reveal";
 import SEO from "../components/SEO";
 import TeamNav from "../components/TeamNav";
@@ -60,13 +61,14 @@ export default function OfficeTour() {
           {/* Main Image Viewer */}
           <div className="relative mb-6 w-full">
             <div className="aspect-[16/10] bg-gray-100 overflow-hidden border border-gray-200 rounded-lg w-full max-w-full">
+                <Enter key={selectedIndex} animation="page-fade" className="w-full h-full">
                 <Img
-                  key={selectedIndex}
                   src={officeImages[selectedIndex]}
                   alt={`Office photo ${selectedIndex + 1}`}
                   sizes="(min-width: 1280px) 880px, (min-width: 768px) 65vw, 100vw"
                   className="w-full h-full object-cover"
                 />
+                </Enter>
             </div>
 
             {/* Navigation Arrows */}

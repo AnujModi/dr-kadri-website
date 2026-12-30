@@ -1,6 +1,7 @@
 import { useState, lazy, Suspense } from "react";
-import { Routes, Route, useLocation, Link, Navigate } from "react-router-dom";
+import { Routes, Route, Link, Navigate } from "react-router-dom";
 import { useGoogleAnalytics } from "../hooks/useGoogleAnalytics";
+import { usePageExit } from "../hooks/usePageExit";
 
 // Eager load critical components (above-the-fold)
 import Home from "./Home";
@@ -31,7 +32,7 @@ const Disclaimer = lazy(() => import("./Disclaimer"));
 
 export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const location = useLocation();
+  const { location, pageKey, leaving } = usePageExit();
 
   // Track page views with Google Analytics
   useGoogleAnalytics();
@@ -103,10 +104,10 @@ export default function App() {
 
       {isMenuOpen && <MobileMenu onClose={() => setIsMenuOpen(false)} />}
 
-      <main id="main">
+      <main id="main" data-leaving={leaving}>
         {/* One boundary: the current page stays visible while the next one loads. */}
         <Suspense>
-          <Routes location={location} key={location.pathname}>
+          <Routes location={location} key={pageKey}>
             <Route path="/" element={<PageTransition><Home /></PageTransition>} />
             <Route path="/contact" element={<PageTransition><Contact /></PageTransition>} />
             <Route path="/about" element={<PageTransition><About /></PageTransition>} />
