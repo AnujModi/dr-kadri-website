@@ -11,8 +11,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "test:seo": "node scripts/check-pages.mjs",
     "test:media": "node scripts/check-media.mjs",
-    "check": "npm run lint && npm run test && npm run test:media && npm run build && node scripts/check-media.mjs --dist && npm run test:e2e",
+    "check": "npm run lint && npm run test && npm run test:media && npm run build && node scripts/check-media.mjs --dist && npm run test:seo && npm run test:e2e",
     "images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {

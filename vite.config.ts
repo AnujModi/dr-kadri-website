@@ -11,6 +11,8 @@ export default defineConfig(({ isSsrBuild }) => ({
     ...(process.env.ANALYZE ? [visualizer({ filename: 'node_modules/.tmp/stats.html', gzipSize: true })] : []),
   ],
   build: {
+    // Read by scripts/prerender.mjs to preload each page's script
+    manifest: !isSsrBuild,
     // Enable minification with terser for better compression
     minify: 'terser',
     terserOptions: {

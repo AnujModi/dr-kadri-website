@@ -10,6 +10,8 @@ function files(directory) {
   });
 }
 const sourceFiles = files(join(root, 'src')).filter(path => /\.(tsx?|css)$/.test(path));
+const available = Object.fromEntries(['public', ...(process.argv.includes('--dist') ? ['dist'] : [])].map(folder =>
+  [folder, new Set(files(join(root, folder)).map(file => '/' + relative(join(root, folder), file).split(sep).join('/')))]));
 const media = new Set();
 for (const file of sourceFiles) {
   const text = readFileSync(file, 'utf8');
@@ -17,13 +19,12 @@ for (const file of sourceFiles) {
   for (const match of text.matchAll(/["'](\/(?:images|videos)\/[^"'\r\n]+)["']/g)) media.add(match[1]);
 }
 for (const url of media) {
-  for (const folder of ['public', ...(process.argv.includes('--dist') ? ['dist'] : [])]) {
+  for (const folder of Object.keys(available)) {
     const path = join(root, folder, decodeURIComponent(url));
     assert(existsSync(path), `Missing ${folder} media: ${url}`);
     assert(statSync(path).size > 0, `Empty media: ${url}`);
     // Catch Windows-only case mismatches before deploying to Linux.
-    const actual = files(join(root, folder)).map(file => '/' + relative(join(root, folder), file).split(sep).join('/'));
-    assert(actual.includes(decodeURIComponent(url)), `Incorrect path case: ${url}`);
+    assert(available[folder].has(decodeURIComponent(url)), `Incorrect path case: ${url}`);
   }
 }
 const redirects = join(root, 'public/_redirects');
