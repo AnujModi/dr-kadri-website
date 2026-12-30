@@ -10,6 +10,9 @@ import MobileMenu from "../components/MobileMenu";
 import ScrollProgress from "../components/ScrollProgress";
 import ScrollToTop from "../components/ScrollToTop";
 import Footer from "../components/Footer";
+import Img from "../components/Img";
+import MobileActionBar from "../components/MobileActionBar";
+import TopBar from "../components/TopBar";
 
 // Lazy load non-critical route components
 const Contact = lazy(() => import("./Contact"));
@@ -38,25 +41,29 @@ export default function App() {
       <ScrollProgress />
       <ScrollToTop />
 
-      <nav className="p-4 sm:p-6 2xl:p-8 border-b border-gray-200 flex gap-4 justify-between items-center sticky top-0 bg-[#FDFBF7]/90 backdrop-blur-md z-40">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[90] focus:bg-gray-900 focus:px-4 focus:py-3 focus:text-white">Skip to main content</a>
+      <TopBar />
+
+      <nav aria-label="Primary" className="p-4 sm:p-6 2xl:p-8 border-b border-gray-200 flex gap-4 justify-between items-center sticky top-0 bg-[#FDFBF7]/90 backdrop-blur-md z-40">
         <Link to="/" className="flex items-center gap-2 sm:gap-3 group min-w-0 xl:shrink-0">
           {/* Logo Image - Increased size to h-16 */}
-          <img
+          <Img
             src="/images/logo.jpeg"
-            alt="Carrollton Periodontics Logo"
+            alt="Carrollton Periodontics home"
+            sizes="96px"
             className="h-12 sm:h-16 w-auto object-contain transition-transform group-hover:scale-105"
-            loading="eager"
+            priority
           />
 
           {/* Text Branding Stack */}
           <div className="flex flex-col">
             {/* Line 1: Large & Bold */}
-            <span className="text-sm sm:text-2xl xl:text-lg min-[1700px]:text-2xl font-bold tracking-tighter uppercase leading-none dark:text-black">
+            <span className="text-sm sm:text-2xl xl:text-lg min-[1700px]:text-2xl font-bold tracking-tighter uppercase leading-none">
               Carrollton Periodontics
             </span>
 
             {/* Line 2: Half Size & Spaced */}
-            <span className="text-[9px] sm:text-[12px] font-medium tracking-[0.15em] sm:tracking-[0.3em] uppercase text-gray-400 leading-relaxed">
+            <span className="text-[9px] sm:text-[12px] font-medium tracking-[0.15em] sm:tracking-[0.3em] uppercase text-gray-600 leading-relaxed">
               & Implant Dentistry
             </span>
           </div>
@@ -64,23 +71,23 @@ export default function App() {
 
         {/* Desktop Links */}
         <div className="hidden xl:flex flex-1 min-w-0 items-center justify-end gap-4 min-[1700px]:gap-8">
-          <Link to="/patient-info" className="whitespace-nowrap text-xs min-[1700px]:text-sm uppercase tracking-wider min-[1700px]:tracking-widest text-gray-500 hover:text-black transition-colors">Patient Information</Link>
-          <Link to="/periodontal-disease" className="whitespace-nowrap text-xs min-[1700px]:text-sm uppercase tracking-wider min-[1700px]:tracking-widest text-gray-500 hover:text-black transition-colors">Periodontal Disease</Link>
-          <Link to="/non-surgical-procedures" className="flex flex-col items-center text-gray-500 hover:text-black transition-colors">
+          <Link to="/patient-info" className="whitespace-nowrap text-xs min-[1700px]:text-sm uppercase tracking-wider min-[1700px]:tracking-widest text-gray-600 hover:text-black transition-colors">Patient Information</Link>
+          <Link to="/periodontal-disease" className="whitespace-nowrap text-xs min-[1700px]:text-sm uppercase tracking-wider min-[1700px]:tracking-widest text-gray-600 hover:text-black transition-colors">Periodontal Disease</Link>
+          <Link to="/non-surgical-procedures" className="flex flex-col items-center text-gray-600 hover:text-black transition-colors">
             <span className="whitespace-nowrap text-xs min-[1700px]:text-sm uppercase tracking-wider min-[1700px]:tracking-widest">Non-Surgical</span>
-            <span className="text-[9px] uppercase tracking-widest text-gray-400">Procedures</span>
+            <span className="text-[9px] uppercase tracking-widest text-gray-600">Procedures</span>
           </Link>
-          <Link to="/surgical-procedures" className="flex flex-col items-center text-gray-500 hover:text-black transition-colors">
+          <Link to="/surgical-procedures" className="flex flex-col items-center text-gray-600 hover:text-black transition-colors">
             <span className="whitespace-nowrap text-xs min-[1700px]:text-sm uppercase tracking-wider min-[1700px]:tracking-widest">Surgical</span>
-            <span className="text-[9px] uppercase tracking-widest text-gray-400">Procedures</span>
+            <span className="text-[9px] uppercase tracking-widest text-gray-600">Procedures</span>
           </Link>
-          <Link to="/tmj" className="whitespace-nowrap text-xs min-[1700px]:text-sm uppercase tracking-wider min-[1700px]:tracking-widest text-gray-500 hover:text-black transition-colors">TMJ</Link>
-          <Link to="/referring-doctors" className="flex flex-col items-center text-gray-500 hover:text-black transition-colors">
+          <Link to="/tmj" className="whitespace-nowrap text-xs min-[1700px]:text-sm uppercase tracking-wider min-[1700px]:tracking-widest text-gray-600 hover:text-black transition-colors">TMJ</Link>
+          <Link to="/referring-doctors" className="flex flex-col items-center text-gray-600 hover:text-black transition-colors">
             <span className="whitespace-nowrap text-xs min-[1700px]:text-sm uppercase tracking-wider min-[1700px]:tracking-widest">Referring</span>
             <span className="whitespace-nowrap text-xs min-[1700px]:text-sm uppercase tracking-wider min-[1700px]:tracking-widest">Doctors</span>
           </Link>
-          <Link to="/contact" className="whitespace-nowrap text-xs min-[1700px]:text-sm uppercase tracking-wider min-[1700px]:tracking-widest text-gray-500 hover:text-black transition-colors">Contact</Link>
-          <Link to="/our-team" className="whitespace-nowrap text-xs min-[1700px]:text-sm uppercase tracking-wider min-[1700px]:tracking-widest text-gray-500 hover:text-black transition-colors">Our Team</Link>
+          <Link to="/contact" className="whitespace-nowrap text-xs min-[1700px]:text-sm uppercase tracking-wider min-[1700px]:tracking-widest text-gray-600 hover:text-black transition-colors">Contact</Link>
+          <Link to="/our-team" className="whitespace-nowrap text-xs min-[1700px]:text-sm uppercase tracking-wider min-[1700px]:tracking-widest text-gray-600 hover:text-black transition-colors">Our Team</Link>
         </div>
 
         {/* Mobile Menu Button */}
@@ -88,7 +95,7 @@ export default function App() {
           onClick={() => setIsMenuOpen(true)}
           aria-label="Open navigation menu"
           aria-expanded={isMenuOpen}
-          className="xl:hidden shrink-0 text-sm uppercase tracking-widest font-medium"
+          className="xl:hidden shrink-0 min-h-11 text-sm uppercase tracking-widest font-medium"
         >
           Menu —
         </button>
@@ -96,7 +103,7 @@ export default function App() {
 
       {isMenuOpen && <MobileMenu onClose={() => setIsMenuOpen(false)} />}
 
-      <main>
+      <main id="main">
         {/* One boundary: the current page stays visible while the next one loads. */}
         <Suspense>
           <Routes location={location} key={location.pathname}>
@@ -121,6 +128,7 @@ export default function App() {
         </Suspense>
       </main>
       <Footer />
+      <MobileActionBar />
     </div>
   );
 }
