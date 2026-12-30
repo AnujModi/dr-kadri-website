@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import ImplantPresentation from "../components/ImplantPresentation";
 import SectionLayout from "../components/SectionLayout";
+import ArticleVideo from "../components/ArticleVideo";
 import SEO from "../components/SEO";
 import { surgicalData } from "../data/surgicalData";
 import { sectionPath } from "../data/sections";
@@ -84,18 +85,22 @@ export default function SurgicalProcedures() {
             <button type="button" onClick={() => setPresentationOpen(true)}
               aria-haspopup="dialog" aria-label="Open dental implants presentation"
               className="block my-6 rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-4 hover:opacity-90">
+              <span className="block overflow-hidden w-fit max-w-full rounded-lg border border-gray-200 shadow-sm">
               <Img src={active.image} alt="Dental Implants Presentation" sizes="(min-width: 768px) 256px, 192px"
-                className="max-w-full rounded-lg border border-gray-200 shadow-sm" />
+                className="block max-w-full" />
+              </span>
               <span className="block mt-2 text-sm underline">Watch presentation</span>
             </button>
           ) : active.image && (
             <div className="my-6">
+              <div className="overflow-hidden w-full max-w-xs rounded-lg border border-gray-200 shadow-sm">
               <Img
                 src={active.image}
                 alt={active.title}
                 sizes="(min-width: 768px) 256px, 192px"
-                className="w-full max-w-xs rounded-lg border border-gray-200 shadow-sm"
+                className="block w-full"
               />
+              </div>
             </div>
           )}
 
@@ -138,16 +143,7 @@ export default function SurgicalProcedures() {
           {active.video && (
             <div className="my-8 w-full max-w-lg mx-auto">
               <div className="aspect-video overflow-hidden rounded-lg border border-gray-200 shadow-sm">
-                <video
-                  controls
-                  preload="metadata"
-                  muted
-                  playsInline
-                  className="w-full h-full object-cover"
-                >
-                  <source src={active.video} type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
+                <ArticleVideo src={active.video} title={`${active.title} video`} />
               </div>
             </div>
           )}
@@ -176,24 +172,28 @@ export default function SurgicalProcedures() {
                   </p>
                   {subsection.image && (
                     <div className="my-4">
+                      <div className="overflow-hidden w-full max-w-sm rounded-lg border border-gray-200 shadow-sm">
                       <Img
                         src={subsection.image}
                         alt={subsection.title}
                         sizes="(min-width: 768px) 256px, 192px"
-                        className="w-full max-w-sm rounded-lg border border-gray-200 shadow-sm"
+                        className="block w-full"
                       />
+                      </div>
                     </div>
                   )}
                   {subsection.images && subsection.images.length > 0 && (
                     <div className="my-4 flex flex-wrap gap-4">
                       {subsection.images.map((imgSrc, imgIdx) => (
                         <div key={imgIdx} className="flex-1 min-w-[150px] max-w-[200px]">
+                          <div className="overflow-hidden w-full rounded-lg border border-gray-200 shadow-sm">
                           <Img
                             src={imgSrc}
                             alt={`${subsection.title} step ${imgIdx + 1}`}
                             sizes="(min-width: 768px) 256px, 192px"
-                            className="w-full rounded-lg border border-gray-200 shadow-sm"
+                            className="block w-full"
                           />
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -206,12 +206,14 @@ export default function SurgicalProcedures() {
                       <div className="flex flex-wrap gap-4">
                         {subsection.imageSet.images.map((img, imgIdx) => (
                           <div key={imgIdx} className="flex flex-col items-center flex-1 min-w-[150px] max-w-[200px]">
+                            <div className="overflow-hidden w-full rounded-lg border border-gray-200 shadow-sm mb-2">
                             <Img
                               src={img.src}
                               alt={img.label}
                               sizes="(min-width: 768px) 256px, 192px"
-                              className="w-full rounded-lg border border-gray-200 shadow-sm mb-2"
+                              className="block w-full"
                             />
+                            </div>
                             <span className="text-xs text-gray-600 font-medium">{img.label}</span>
                           </div>
                         ))}
@@ -246,12 +248,14 @@ export default function SurgicalProcedures() {
                   <div className="flex flex-wrap justify-center gap-6">
                     {active.imageSet.images.map((img, imgIdx) => (
                       <div key={imgIdx} className="flex flex-col items-center max-w-[180px]">
+                        <div className="overflow-hidden w-full rounded-lg border border-gray-200 shadow-sm mb-2">
                         <Img
                           src={img.src}
                           alt={img.label}
                           sizes="(min-width: 768px) 256px, 192px"
-                          className="w-full rounded-lg border border-gray-200 shadow-sm mb-2"
+                          className="block w-full"
                         />
+                        </div>
                         <span className="text-sm text-gray-600 font-medium text-center">{img.label}</span>
                       </div>
                     ))}

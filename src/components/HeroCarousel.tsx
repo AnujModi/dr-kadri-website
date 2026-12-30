@@ -30,10 +30,11 @@ function Slide({ index, className = "", paused = false }: { index: number; class
     <div className={`absolute inset-0 ${className}`} style={motion}>
       {index === 0 && (
         <div aria-hidden="true" className="absolute inset-0 hidden md:block pointer-events-none">
-          <Img src={heroImage} alt="" sizes="480px" className="w-full h-full object-cover scale-110 blur-2xl brightness-50" />
+          <Img zoom={false} src={heroImage} alt="" sizes="480px" className="w-full h-full object-cover scale-110 blur-2xl brightness-50" />
         </div>
       )}
       <Img
+        zoom={false}
         src={src}
         alt={alt}
         sizes={index === 0 ? heroSizes : "110vw"}

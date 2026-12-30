@@ -51,6 +51,7 @@ export default function OurTeam() {
                   <div className="w-full h-full transition-transform duration-600 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:scale-105">
                     {doc.image ? (
                       <Img
+                        zoom={false}
                         src={doc.image}
                         alt={`Portrait of ${doc.name}`}
                         sizes="(min-width: 1280px) 400px, (min-width: 768px) 35vw, 100vw"

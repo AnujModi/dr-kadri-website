@@ -62,6 +62,7 @@ export default function NotFound() {
         <div className="relative z-10 max-w-xl">
 
           <Img
+            zoom={false}
             src="/images/logo.jpeg"
             alt=""
             sizes="120px"

@@ -9,10 +9,12 @@ interface Props {
   className?: string;
   /** Use only for the image that is visible when the page opens. */
   priority?: boolean;
+  /** Zooms slightly on hover. Its parent needs `overflow-hidden`. */
+  zoom?: boolean;
 }
 
 /** Serves AVIF or WebP at the right size, with dimensions that prevent layout shift. */
-export default function Img({ src, alt, sizes, className, priority = false }: Props) {
+export default function Img({ src, alt, sizes, className, priority = false, zoom = true }: Props) {
   const entry = images[src];
   const image = (
     <img
@@ -20,7 +22,7 @@ export default function Img({ src, alt, sizes, className, priority = false }: Pr
       alt={alt}
       width={entry?.w}
       height={entry?.h}
-      className={className}
+      className={zoom ? `photo-zoom ${className ?? ""}` : className}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}
       decoding={priority ? undefined : "async"}

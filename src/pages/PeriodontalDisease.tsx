@@ -1,4 +1,5 @@
 import SectionLayout from "../components/SectionLayout";
+import ArticleVideo from "../components/ArticleVideo";
 import SEO from "../components/SEO";
 import { periodontalData } from "../data/periodontalData";
 import { sectionSeo, seoData } from "../data/seoData";
@@ -52,17 +53,7 @@ export default function PeriodontalDisease() {
           {active.video && (
             <div className="mt-8 w-full max-w-md mx-auto">
               <div className="aspect-video overflow-hidden rounded-lg border border-gray-200 shadow-sm">
-                <video
-                  controls
-                  preload="metadata"
-                  muted
-                  playsInline
-                  className="w-full h-full object-cover"
-                  poster="/videos/periodontal/videoframe_0.png"
-                >
-                  <source src={active.video} type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
+                <ArticleVideo src={active.video} title={`${active.title} video`} poster="/videos/periodontal/videoframe_0.png" />
               </div>
             </div>
           )}

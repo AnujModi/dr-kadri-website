@@ -1,4 +1,5 @@
 import SectionLayout from "../components/SectionLayout";
+import ArticleVideo from "../components/ArticleVideo";
 import SEO from "../components/SEO";
 import { seoData } from "../data/seoData";
 import { tmjData } from "../data/tmjData";
@@ -41,16 +42,7 @@ export default function TMJ() {
       {pageData.video && (
         <div className="my-8 w-full max-w-lg mx-auto">
           <div className="aspect-video overflow-hidden rounded-lg border border-gray-200 shadow-sm">
-            <video
-              controls
-              preload="metadata"
-              muted
-              playsInline
-              className="w-full h-full object-cover"
-            >
-              <source src={pageData.video} type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
+            <ArticleVideo src={pageData.video} title={`${pageData.title} video`} />
           </div>
         </div>
       )}

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import SectionLayout from "../components/SectionLayout";
+import ArticleVideo from "../components/ArticleVideo";
 import SEO from "../components/SEO";
 import { nonSurgicalData } from "../data/nonSurgicalData";
 import { sectionPath } from "../data/sections";
@@ -98,16 +99,7 @@ export default function NonSurgicalProcedures() {
           {active.video && (
             <div className="my-8 w-full max-w-lg mx-auto">
               <div className="aspect-video overflow-hidden rounded-lg border border-gray-200 shadow-sm">
-                <video
-                  controls
-                  preload="metadata"
-                  muted
-                  playsInline
-                  className="w-full h-full object-cover"
-                >
-                  <source src={active.video} type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
+                <ArticleVideo src={active.video} title={`${active.title} video`} />
               </div>
             </div>
           )}

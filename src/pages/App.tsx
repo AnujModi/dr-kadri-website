@@ -50,6 +50,7 @@ export default function App() {
         <Link to="/" className="flex items-center gap-2 sm:gap-3 group min-w-0 xl:shrink-0">
           {/* Logo Image - Increased size to h-16 */}
           <Img
+            zoom={false}
             src="/images/logo.jpeg"
             alt="Carrollton Periodontics home"
             sizes="96px"

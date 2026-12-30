@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { expectVideoPlaying } from './helpers/presentation';
 import { publicRoutes } from './routes';
 
 test('Given a homepage visit, when it loads, then no console errors or layout overflow occur', async ({ page }) => {
@@ -84,6 +85,32 @@ test('Given a slideshow dot, when it is clicked, then that photo keeps zooming',
   const start = await width();
   await expect.poll(width, { timeout: 5000 }).toBeGreaterThan(start + 5);
 });
+
+for (const [route, name] of [
+  ['/about', /Portrait of Dr. Hazeka/], ['/our-team/staff', /Portrait of/], ['/our-team/office-tour', 'Office photo 1'],
+  ['/surgical-procedures/crown-lengthening', 'Crown Lengthening'], ['/periodontal-disease', /./],
+] as const) {
+  test(`Given ${route}, when a photo is hovered, then it zooms slightly inside its frame`, async ({ page, isMobile }) => {
+    test.skip(isMobile, 'Touch screens have no hover');
+    await page.goto(route);
+    const photo = page.locator('main').getByRole('img', { name }).first();
+    await photo.scrollIntoViewIfNeeded();
+    const width = async () => (await photo.boundingBox())!.width;
+    const start = await width();
+    await photo.hover();
+    await expect.poll(async () => (await width()) / start).toBeGreaterThan(1.04);
+  });
+}
+
+for (const route of ['/surgical-procedures/gingival-grafting', '/periodontal-disease', '/tmj']) {
+  test(`Given ${route}, when its video is scrolled to, then it plays once without sound`, async ({ page }) => {
+    await page.goto(route);
+    const video = page.locator('main video');
+    await video.scrollIntoViewIfNeeded();
+    await expectVideoPlaying(video);
+    expect(await video.evaluate((element: HTMLVideoElement) => [element.muted, element.loop])).toEqual([true, false]);
+  });
+}
 
 test('Given a page script is missing, when the page opens or is navigated to, then it is still readable', async ({ page }) => {
   await page.route('**/assets/scripts/Contact-*.js', route => route.fulfill({ status: 404, body: '' }));
