@@ -25,8 +25,7 @@ export interface OfficeHours {
   schema?: { dayOfWeek: string[]; opens: string; closes: string };
 }
 
-// CLIENT CONFIRM: Friday. The site previously published three different answers
-// ("By appointment only", "8am-2pm" in structured data, and "Monday - Friday").
+// Confirmed on 30 December 2026, including Friday by appointment only.
 export const officeHours: OfficeHours[] = [
   {
     days: 'Monday & Wednesday',
