@@ -35,7 +35,7 @@ for (const file of pages) {
   }
   for (const json of all(/<script[^>]*ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(json);
   assert(!html.includes('aggregateRating'), `${route}: self-published rating markup`);
-  assert(!html.includes('//carrolltonperio.com'), `${route}: mixed host`);
+  for (const [url] of html.matchAll(/https?:\/\/[^"'\s<>\\]+/g)) assert.notEqual(new URL(url).hostname, 'carrolltonperio.com', `${route}: mixed host`);
 
   if (file === '404.html') {
     assert.match(robots, /noindex/);
@@ -53,5 +53,5 @@ for (const file of pages) {
 
 const sitemap = [...readFileSync(join(dist, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]*)</g)].map(match => match[1]);
 assert.deepEqual([...sitemap].sort(), indexable.sort(), 'Sitemap and pages differ');
-assert.match(readFileSync(join(dist, 'robots.txt'), 'utf8'), new RegExp(`^Sitemap: ${site}/sitemap.xml$`, 'm'));
+assert(readFileSync(join(dist, 'robots.txt'), 'utf8').split(/\r?\n/).includes(`Sitemap: ${site}/sitemap.xml`), 'robots.txt does not name the sitemap');
 console.log(`Checked ${indexable.length} indexable pages: unique metadata, canonicals, headings, links, schema, and sitemap.`);
