@@ -82,6 +82,22 @@ test('Given an open mobile menu, when Escape is pressed, then it closes', async 
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 
+test('Given the homepage, when a visit link is used, then it opens the full page', async ({ page }) => {
+  for (const [name, path] of [['Meet your doctors', '/our-team'], ['Before your first visit', '/patient-info/frequently-asked-questions']]) {
+    await page.goto('/');
+    await page.locator('main').getByRole('link', { name }).click();
+    await expect(page).toHaveURL(path);
+  }
+});
+
+test('Given any page, when it is shown, then no text is italic', async ({ page }) => {
+  for (const path of publicRoutes) {
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
+    const italics = await page.locator('body *').evaluateAll(items => items.filter(item => getComputedStyle(item).fontStyle !== 'normal').map(item => item.textContent));
+    expect(italics, path).toEqual([]);
+  }
+});
+
 test('Given a FAQ, when its question is clicked, then the answer opens', async ({ page }) => {
   await page.goto('/patient-info/frequently-asked-questions');
   const answer = page.getByText('Not everyone needs periodontal surgery.');

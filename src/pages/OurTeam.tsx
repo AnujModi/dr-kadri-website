@@ -39,7 +39,7 @@ export default function OurTeam() {
         <div className="flex-1">
           <Reveal>
             <div className="mb-16">
-              <h1 className="text-5xl font-display italic mb-4 text-gray-800">Our Doctors</h1>
+              <h1 className="text-5xl font-display mb-4 text-gray-800">Our Doctors</h1>
               <p className="text-gray-600 font-light tracking-wide">Clinical excellence through specialized expertise.</p>
             </div>
           </Reveal>
@@ -58,7 +58,7 @@ export default function OurTeam() {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-gray-600 italic">
+                      <div className="w-full h-full flex items-center justify-center text-gray-600">
                         [Image Placeholder]
                       </div>
                     )}
@@ -66,7 +66,7 @@ export default function OurTeam() {
                 </div>
                 <Reveal>
                   <span className="text-xs uppercase tracking-[0.2em] text-gray-600">{doc.role}</span>
-                  <h2 className="text-3xl font-display mt-2 group-hover:italic transition-all text-gray-800">
+                  <h2 className="text-3xl font-display mt-2 text-gray-800">
                     {doc.name} —
                   </h2>
                   <p className="text-sm text-gray-600 mt-1">{doc.degree}</p>

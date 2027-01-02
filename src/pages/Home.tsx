@@ -1,13 +1,9 @@
 import { Link } from "react-router-dom";
 import AppointmentForm from "../components/AppointmentForm";
-import FaqList from "../components/FaqList";
 import HeroCarousel, { heroImage, heroSizes } from "../components/HeroCarousel";
 import HoursList from "../components/HoursList";
-import Img from "../components/Img";
 import Reveal from "../components/Reveal";
 import SEO from "../components/SEO";
-import { doctorData } from "../data/doctorData";
-import { faqPreview } from "../data/faq";
 import { directionsUrl, fullAddress, googleListingUrl, mapEmbedUrl, practice } from "../data/practice";
 import { practiceSchema } from "../data/schema";
 import { seoData } from "../data/seoData";
@@ -22,12 +18,12 @@ const services = [
   { title: "TMJ Treatment", path: "/tmj", text: "Evaluation and treatment options for jaw pain, clicking, and stiffness." },
 ];
 
-const doctors = [
-  { id: "dr-moses", name: "Dr. Donna Thomas-Moses", doctor: doctorData["dr-moses"], text: "In private periodontal practice in Carrollton since 1992, with extensive study in occlusion and TMD at the LD Pankey Institute." },
-  { id: "dr-hazeka", name: "Dr. Hazeka Kadri", doctor: doctorData["dr-hazeka"], text: "Trained in periodontics and periodontal prosthesis at the University of Pennsylvania after earning her DMD at Boston University." },
+const visitLinks = [
+  { title: "Meet your doctors", path: "/our-team" },
+  { title: "Before your first visit", path: "/patient-info/frequently-asked-questions" },
 ];
 
-const heading = "text-4xl sm:text-5xl font-display italic text-gray-800";
+const heading = "text-4xl sm:text-5xl font-display text-gray-800";
 const textLink = "inline-block py-2 text-gray-800 underline underline-offset-8 decoration-gray-400 hover:decoration-gray-800 transition-colors";
 const primaryButton = "inline-flex min-h-11 items-center justify-center bg-gray-800 text-white px-8 py-3 text-sm uppercase tracking-widest hover:bg-gray-700 transition-colors";
 const wrap = "max-w-7xl mx-auto px-6 sm:px-12 py-16 md:py-24";
@@ -42,10 +38,10 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-4 md:gap-8 lg:gap-16">
           <Reveal><h1 className="text-gray-800">
             <span className="block mb-2 md:mb-5 text-base sm:text-xl leading-snug text-gray-600">Periodontist &amp; Dental Implants in Carrollton, GA</span>
-            <span className="block text-5xl short-phone:text-4xl sm:text-6xl lg:text-7xl leading-[1.1]">Clinical <br className="short-phone:hidden" /> <span className="italic">Excellence.</span></span>
+            <span className="block text-5xl short-phone:text-4xl sm:text-6xl lg:text-7xl leading-[1.1]">Clinical <br className="short-phone:hidden" /> Excellence.</span>
           </h1></Reveal>
           <div className="flex flex-col gap-6 md:gap-8">
-            <Reveal><p className="text-lg text-gray-600 max-w-md font-light leading-relaxed">
+            <Reveal><p className="text-lg text-gray-600 max-w-md leading-relaxed">
               Providing specialized periodontal care with a focus on patient-centered results. A referral is not required.
             </p></Reveal>
             <div className="order-first md:order-none"><Reveal>
@@ -75,25 +71,18 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="doctors" className="bg-cream-dark">
-        <div className={wrap}>
-          <Reveal><h2 id="doctors" className={heading}>Meet your periodontists</h2></Reveal>
-          <div className="mt-10 grid md:grid-cols-2 gap-12 lg:gap-16">
-            {doctors.map(({ id, name, doctor, text }, i) => (
-              <Reveal key={id} width="100%" delay={i * 0.1}><article className="grid grid-cols-[7rem_1fr] sm:grid-cols-[11rem_1fr] gap-6 sm:gap-8 items-start">
-                <div className="aspect-[4/5] overflow-hidden bg-gray-100">
-                  <Img src={doctor.image} alt={`Portrait of ${name}`} sizes="(min-width: 640px) 176px, 112px" className="w-full h-full object-cover object-top" />
-                </div>
-                <div>
-                  <h3 className="text-2xl text-gray-800">{name}</h3>
-                  <p className="mt-3 text-gray-600 leading-relaxed">{text}</p>
-                  <Link to={`/our-team/${id}`} className={`mt-3 ${textLink}`}>About {name}</Link>
-                </div>
-              </article></Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <nav aria-label="Before you visit" className="bg-cream-dark">
+        <ul className="max-w-7xl mx-auto px-6 sm:px-12 py-10 md:py-14 grid md:grid-cols-2 gap-x-16">
+          {visitLinks.map(({ title, path }) => (
+            <li key={path} className="border-t border-gray-300">
+              <Link to={path} className="group flex items-center justify-between gap-6 py-6 text-2xl sm:text-3xl text-gray-800">
+                <span className="underline-offset-8 decoration-1 group-hover:underline">{title}</span>
+                <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <section aria-labelledby="reviews" className={wrap}>
         <Reveal><h2 id="reviews" className={heading}>What patients say</h2></Reveal>
@@ -111,16 +100,6 @@ export default function Home() {
           <a href={googleListingUrl} target="_blank" rel="noopener noreferrer" className={textLink}>
             See our reviews on Google<span className="sr-only"> (opens in a new tab)</span>
           </a>
-        </div>
-      </section>
-
-      <section aria-labelledby="questions" className="border-t border-gray-200">
-        <div className={`${wrap} grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16`}>
-          <div>
-            <Reveal><h2 id="questions" className={heading}>Before your first visit</h2></Reveal>
-            <Link to="/patient-info/frequently-asked-questions" className={`mt-6 ${textLink}`}>All questions and answers</Link>
-          </div>
-          <FaqList items={faqPreview} preview />
         </div>
       </section>
 

@@ -51,7 +51,7 @@ export default function TeamStaff() {
         <div className="flex-1 min-w-0">
           <Reveal>
             <div className="mb-16">
-              <h1 className="text-5xl font-display italic mb-4 text-gray-800">Meet The Team</h1>
+              <h1 className="text-5xl font-display mb-4 text-gray-800">Meet The Team</h1>
               <p className="text-gray-600 font-light tracking-wide">The dedicated professionals behind your care.</p>
             </div>
           </Reveal>
@@ -62,7 +62,7 @@ export default function TeamStaff() {
                 <div className="lg:col-span-5">
                   <h2 className="text-3xl font-display mb-4 text-gray-800">{member.name}</h2>
                   <p className="text-xs uppercase tracking-[0.2em] leading-relaxed text-gray-600 mb-8">{member.role}</p>
-                <div className="aspect-[3/4] max-w-sm bg-gray-100 overflow-hidden flex items-center justify-center text-gray-600 italic border border-gray-200">
+                <div className="aspect-[3/4] max-w-sm bg-gray-100 overflow-hidden flex items-center justify-center text-gray-600 border border-gray-200">
                   {member.image ? (
                     <Img
                       src={member.image}

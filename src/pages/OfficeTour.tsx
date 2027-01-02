@@ -53,7 +53,7 @@ export default function OfficeTour() {
         <div className="flex-1 min-w-0">
           <Reveal>
             <div className="mb-12">
-              <h1 className="text-5xl font-display italic mb-4 text-gray-800">Office Tour</h1>
+              <h1 className="text-5xl font-display mb-4 text-gray-800">Office Tour</h1>
               <p className="text-gray-600 font-light tracking-wide">Take a virtual tour of our modern facilities.</p>
             </div>
           </Reveal>
