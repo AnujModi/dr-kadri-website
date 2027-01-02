@@ -16,7 +16,7 @@ export default function Contact() {
         {/* Left Side: Info */}
         <div className="flex-1 space-y-12">
           <Reveal>
-            <h1 className="text-5xl font-display italic mb-8 text-gray-800">Get in touch.</h1>
+            <h1 className="text-5xl font-display mb-8 text-gray-800">Get in touch.</h1>
             <p className="text-gray-600 font-light max-w-sm">
               We are currently accepting new patients. Reach out to schedule your initial consultation.
             </p>
@@ -56,7 +56,7 @@ export default function Contact() {
         {/* Right Side: Additional Info */}
         <div className="flex-1 bg-gray-50 p-6 sm:p-10 rounded-sm">
           <Reveal width="100%">
-            <h2 id="appointment" className="scroll-mt-32 text-2xl font-display italic text-gray-800 mb-4">
+            <h2 id="appointment" className="scroll-mt-32 text-2xl font-display text-gray-800 mb-4">
               Request an appointment
             </h2>
             <p className="text-gray-600 mb-6 leading-relaxed">
@@ -72,7 +72,7 @@ export default function Contact() {
       <div className="mt-20 sm:mt-32 w-full">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-6">
           <div>
-            <h2 className="text-2xl font-display italic text-gray-800">Find our office</h2>
+            <h2 className="text-2xl font-display text-gray-800">Find our office</h2>
             <p className="mt-2 text-sm text-gray-600">530 Newnan Street, Carrollton, GA 30117</p>
           </div>
           <a

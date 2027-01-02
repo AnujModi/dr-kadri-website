@@ -27,7 +27,7 @@ export default function DoctorBio() {
           {/* Quote Section */}
           {doctor.quote && (
             <Reveal>
-              <blockquote className="italic text-lg text-gray-700 mb-16 max-w-3xl border-l-4 border-gray-400 pl-6">
+              <blockquote className="text-lg text-gray-700 mb-16 max-w-3xl border-l-4 border-gray-400 pl-6">
                 {doctor.quote}
               </blockquote>
             </Reveal>
@@ -38,7 +38,7 @@ export default function DoctorBio() {
             {/* Profile Side */}
             <div className="lg:col-span-5 lg:sticky lg:top-32 h-fit">
               <Reveal>
-                <h1 className="text-5xl font-display italic mb-4 text-gray-800">{doctor.name}</h1>
+                <h1 className="text-5xl font-display mb-4 text-gray-800">{doctor.name}</h1>
                 {'credentials' in doctor && (
                   <p className="text-sm leading-relaxed text-gray-600 mb-4">{doctor.credentials}</p>
                 )}
@@ -53,7 +53,7 @@ export default function DoctorBio() {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-gray-600 italic">
+                  <div className="w-full h-full flex items-center justify-center text-gray-600">
                     [Portrait of {doctor.name}]
                   </div>
                 )}

@@ -69,7 +69,7 @@ export default function SurgicalProcedures() {
     <SectionLayout heading="Surgical" subheading="Procedures" base={BASE} items={surgicalData} active={active}>
       <SEO {...(active.id === surgicalData[0].id ? seoData.surgical : sectionSeo(active))} />
       {presentationOpen && <ImplantPresentation onClose={() => setPresentationOpen(false)} />}
-      <h1 className="text-5xl font-display italic text-gray-800 mb-8">
+      <h1 className="text-5xl font-display text-gray-800 mb-8">
         {active.title}
       </h1>
 
@@ -152,7 +152,7 @@ export default function SurgicalProcedures() {
           {active.sections?.map((section, sectionIdx) => (
             <div key={section.id} className="mt-8">
               {section.title && (
-                <h2 className="text-2xl font-display italic text-amber-800 mb-4">
+                <h2 className="text-2xl font-display text-amber-800 mb-4">
                   {section.title}
                 </h2>
               )}

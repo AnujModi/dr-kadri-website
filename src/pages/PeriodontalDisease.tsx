@@ -16,7 +16,7 @@ export default function PeriodontalDisease() {
   return (
     <SectionLayout heading="Periodontal Disease" base={BASE} items={periodontalData} active={active}>
       <SEO {...(active.id === periodontalData[0].id ? seoData.periodontalDisease : sectionSeo(active))} />
-      <h1 className="text-5xl font-display italic text-gray-800 mb-8">
+      <h1 className="text-5xl font-display text-gray-800 mb-8">
         {active.title}
       </h1>
 
@@ -88,7 +88,7 @@ export default function PeriodontalDisease() {
           {/* Sections */}
           {active.sections?.map((section: { id: string; title: string; content: string }) => (
             <div key={section.id} id={section.id} className="scroll-mt-28 pt-8 border-t border-gray-200">
-              <h2 className="text-2xl font-display italic text-gray-800 mb-6">
+              <h2 className="text-2xl font-display text-gray-800 mb-6">
                 {section.title}
               </h2>
               <div className="text-gray-700 font-light leading-loose text-lg whitespace-pre-line">

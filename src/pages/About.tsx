@@ -26,7 +26,7 @@ export default function About() {
         <header className="max-w-3xl mb-16">
           <p className="text-xs uppercase tracking-[0.3em] text-gray-600 mb-6">Two doctors. A shared commitment.</p>
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display leading-tight mb-8">
-            About Our <span className="italic">Practice</span>
+            About Our Practice
           </h1>
           <p className="text-lg sm:text-xl font-light leading-relaxed text-gray-600">
             Our practice brings together Dr. Donna Thomas-Moses and Dr. Hazeka Kadri to provide personalized periodontal care. Together, they combine extensive experience and advanced specialty training with a shared commitment to thoughtful, patient-centered treatment.

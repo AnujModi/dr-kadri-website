@@ -19,7 +19,7 @@ export default function PatientInfo() {
   return (
     <SectionLayout heading="Patient Information" base={BASE} items={patientInfo} active={active}>
       <SEO {...(active.id === patientInfo[0].id ? seoData.patientInfo : sectionSeo(active))} schema={active.id === FAQ_ID ? [faqSchema(faqs)] : undefined} />
-      <h1 className="text-5xl font-display italic text-gray-800 mb-8">
+      <h1 className="text-5xl font-display text-gray-800 mb-8">
         {active.title}
       </h1>
 

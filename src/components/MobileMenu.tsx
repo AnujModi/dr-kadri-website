@@ -52,7 +52,7 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
         </div>
         <nav aria-label="Main" className="flex flex-col gap-5 my-8">
           {links.map(([path, label]) => (
-            <Link key={path} to={path} onClick={close} className="text-3xl sm:text-4xl font-display italic hover:pl-4 transition-all">{label}</Link>
+            <Link key={path} to={path} onClick={close} className="text-3xl sm:text-4xl font-display hover:pl-4 transition-all">{label}</Link>
           ))}
         </nav>
         <div className="mt-auto border-t border-gray-100 pt-8 space-y-2">

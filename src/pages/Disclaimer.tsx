@@ -8,7 +8,7 @@ export default function Disclaimer() {
     <section className="py-12 md:py-24 px-6 sm:px-12 max-w-4xl mx-auto min-h-screen">
       <SEO {...seoData.disclaimer} />
       <Reveal>
-        <h1 className="text-5xl font-display italic text-gray-800 mb-12">
+        <h1 className="text-5xl font-display text-gray-800 mb-12">
           Disclaimer & Privacy Policy
         </h1>
       </Reveal>
@@ -16,7 +16,7 @@ export default function Disclaimer() {
       {/* Notice Section */}
       <Reveal>
         <div className="mb-12">
-          <h2 className="text-2xl font-display italic text-gray-800 mb-4">
+          <h2 className="text-2xl font-display text-gray-800 mb-4">
             Notice to Website Viewers
           </h2>
           <div className="text-gray-700 font-light leading-loose text-lg space-y-4">
@@ -40,7 +40,7 @@ export default function Disclaimer() {
       {/* Privacy Policy Section */}
       <Reveal>
         <div className="mb-12 pt-8 border-t border-gray-200">
-          <h2 className="text-2xl font-display italic text-gray-800 mb-4">
+          <h2 className="text-2xl font-display text-gray-800 mb-4">
             Privacy Policy
           </h2>
           <p className="text-gray-600 text-sm mb-6">
@@ -61,7 +61,7 @@ export default function Disclaimer() {
       {/* Personal Information Section */}
       <Reveal>
         <div className="mb-12 pt-8 border-t border-gray-200">
-          <h2 className="text-2xl font-display italic text-gray-800 mb-4">
+          <h2 className="text-2xl font-display text-gray-800 mb-4">
             Personal Information
           </h2>
           <div className="text-gray-700 font-light leading-loose text-lg space-y-4">
@@ -89,7 +89,7 @@ export default function Disclaimer() {
       {/* Opt-Out Section */}
       <Reveal>
         <div className="mb-12 pt-8 border-t border-gray-200">
-          <h2 className="text-2xl font-display italic text-gray-800 mb-4">
+          <h2 className="text-2xl font-display text-gray-800 mb-4">
             Opt-Out Option
           </h2>
           <div className="text-gray-700 font-light leading-loose text-lg">
@@ -103,7 +103,7 @@ export default function Disclaimer() {
       {/* Log Files Section */}
       <Reveal>
         <div className="mb-12 pt-8 border-t border-gray-200">
-          <h2 className="text-2xl font-display italic text-gray-800 mb-4">
+          <h2 className="text-2xl font-display text-gray-800 mb-4">
             Log Files
           </h2>
           <div className="text-gray-700 font-light leading-loose text-lg">
@@ -122,7 +122,7 @@ export default function Disclaimer() {
       {/* Accessibility Section */}
       <Reveal>
         <div className="mb-12 pt-8 border-t border-gray-200">
-          <h2 className="text-2xl font-display italic text-gray-800 mb-4">
+          <h2 className="text-2xl font-display text-gray-800 mb-4">
             Accessibility
           </h2>
           <div className="text-gray-700 font-light leading-loose text-lg space-y-4">
@@ -144,7 +144,7 @@ export default function Disclaimer() {
       {/* Contact Card */}
       <Reveal>
         <div className="bg-gray-50 border border-gray-200 rounded-lg p-8 mt-12">
-          <h2 className="text-xl font-display italic text-gray-800 mb-4">
+          <h2 className="text-xl font-display text-gray-800 mb-4">
             Questions About This Policy?
           </h2>
           <p className="text-gray-700 font-light mb-4">
